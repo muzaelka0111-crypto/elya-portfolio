@@ -4,7 +4,7 @@ export const STUDIO_CONFIG = {
   // Replace with your real WhatsApp number in international digits-only format (e.g. "996700123456").
   // When empty, WhatsApp opens directly with the pre-filled message so you can choose the chat.
   whatsappNumber: '996705113114',
-  email: 'hello@elgiza.studio',
+  email: 'alikovaelgiza@gmail.com',
   location: 'Бишкек · Онлайн бүткүл Кыргызстан боюнча',
   instagramLabel: '@elgiza.digital',
   instagramUrl: 'https://www.instagram.com/elgiza.digital/',
@@ -15,9 +15,9 @@ export const STUDIO_IMAGES = {
   avatarCreamCoat: '/assets/avatars/elgiza_cream_coat.png',
   avatarPortrait: '/assets/avatars/elgiza_portrait.png',
   avatarLavender: '/assets/avatars/elgiza_lavender.png',
-  auraDental: '/src/assets/images/mockup_aura_dental_1798605447953.jpg',
-  akylman: '/src/assets/images/mockup_akylman_1798605447305.jpg',
-  depter: '/src/assets/images/mockup_depter_1798605448297.jpg',
+  auraDental: new URL('../assets/images/mockup_aura_dental_1798605447953.jpg', import.meta.url).href,
+  akylman: new URL('../assets/images/mockup_akylman_1798605447305.jpg', import.meta.url).href,
+  depter: new URL('../assets/images/mockup_depter_1798605448297.jpg', import.meta.url).href,
 } as const;
 
 export type ServiceId = 'websites' | 'ecommerce' | 'webapps' | 'ai_automation';

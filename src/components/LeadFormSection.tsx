@@ -145,6 +145,15 @@ export function LeadFormSection({
                   WhatsApp · Instagram ({STUDIO_CONFIG.instagramLabel})
                 </p>
               </div>
+              <div>
+                <p className="text-[#F5F1EB]/55 text-xs">Email</p>
+                <a
+                  href={`mailto:${STUDIO_CONFIG.email}`}
+                  className="mt-0.5 inline-block text-[#F5F1EB] font-medium break-all link-editorial"
+                >
+                  {STUDIO_CONFIG.email}
+                </a>
+              </div>
             </div>
 
             {/* Subtle warm-graphite framed showcase for the lavender 3D avatar */}
