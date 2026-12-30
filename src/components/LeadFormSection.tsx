@@ -1,4 +1,5 @@
-import {useEffect, useState, type FormEvent} from 'react';
+import {useLang} from '../i18n';
+import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {Check, Copy, MessageCircle, ArrowUpRight} from 'lucide-react';
 import {
   buildWhatsAppUrl,
@@ -27,6 +28,7 @@ export function LeadFormSection({
   onServiceChange,
   prefillProject,
 }: LeadFormSectionProps) {
+  const {t, lang} = useLang();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [description, setDescription] = useState('');
@@ -37,15 +39,26 @@ export function LeadFormSection({
   } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const autoNote = useRef('');
+
+  const buildNote = () =>
+    `«${t(prefillProject ?? '')}» ${t('долбооруна окшош чечим тууралуу сүйлөшкүм келет.')}`;
+
   useEffect(() => {
-    if (prefillProject) {
-      setDescription((prev) => {
-        const note = `«${prefillProject}» долбооруна окшош чечим тууралуу сүйлөшкүм келет.`;
-        return prev.trim() === '' || prev.includes('окшош чечим тууралуу') ? note : prev;
-      });
-      setSubmittedPayload(null);
-    }
+    if (prefillProject) setSubmittedPayload(null);
   }, [prefillProject]);
+
+  useEffect(() => {
+    if (!prefillProject) return;
+    const note = buildNote();
+    const previous = autoNote.current;
+    autoNote.current = note;
+    setDescription((prev) => (prev.trim() === '' || prev === previous ? note : prev));
+  }, [prefillProject, lang]);
+
+  useEffect(() => {
+    setSubmittedPayload(null);
+  }, [lang]);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -74,8 +87,9 @@ export function LeadFormSection({
     const result = buildWhatsAppUrl({
       name,
       phone,
-      serviceTitle: serviceObj.title,
+      serviceTitle: t(serviceObj.title),
       description,
+      t,
     });
     setSubmittedPayload(result);
     setCopied(false);
@@ -107,27 +121,26 @@ export function LeadFormSection({
           {/* Left column: Refined quiet-luxury contact intro */}
           <Reveal direction="up" className="lg:col-span-5">
             <p className="text-xs sm:text-sm font-medium text-[#D8C8B5] mb-3">
-              Байланыш · WhatsApp арыз
+              {t('Байланыш · WhatsApp арыз')}
             </p>
             <h2 className="text-[clamp(1.9rem,3.5vw,3rem)] font-semibold tracking-tight leading-[1.1] text-[#F5F1EB] text-balance">
-              Идеяңызды биз менен ишке ашырыңыз
+              {t('Идеяңызды биз менен ишке ашырыңыз')}
             </h2>
             <p className="mt-5 text-sm sm:text-base text-[#F5F1EB]/75 leading-relaxed max-w-[44ch]">
-              Форманы толтуруп жиберсеңиз, арызыңыз дароо WhatsApp билдирүүсү түрүндө даярдалат.
-              Долбоордун көлөмүн, мөөнөтүн жана сизге ылайыктуу чечимди бирге талкуулайбыз.
+              {t('Форманы толтуруп жиберсеңиз, арызыңыз дароо WhatsApp билдирүүсү түрүндө даярдалат. Долбоордун көлөмүн, мөөнөтүн жана сизге ылайыктуу чечимди бирге талкуулайбыз.')}
             </p>
 
             <div className="mt-10 pt-7 border-t border-[#B7AAA0]/25 space-y-4 text-sm">
               <div>
-                <p className="text-[#F5F1EB]/55 text-xs">Студия</p>
+                <p className="text-[#F5F1EB]/55 text-xs">{t('Студия')}</p>
                 <p className="mt-0.5 text-[#F5F1EB] font-medium">{STUDIO_CONFIG.brandFull}</p>
               </div>
               <div>
-                <p className="text-[#F5F1EB]/55 text-xs">Жайгашкан жери</p>
-                <p className="mt-0.5 text-[#F5F1EB] font-medium">{STUDIO_CONFIG.location}</p>
+                <p className="text-[#F5F1EB]/55 text-xs">{t('Жайгашкан жери')}</p>
+                <p className="mt-0.5 text-[#F5F1EB] font-medium">{t(STUDIO_CONFIG.location)}</p>
               </div>
               <div>
-                <p className="text-[#F5F1EB]/55 text-xs">Негизги канал</p>
+                <p className="text-[#F5F1EB]/55 text-xs">{t('Негизги канал')}</p>
                 <p className="mt-0.5 text-[#F5F1EB] font-medium">
                   WhatsApp · Instagram ({STUDIO_CONFIG.instagramLabel})
                 </p>
@@ -139,7 +152,7 @@ export function LeadFormSection({
               <div className="relative w-44 sm:w-52 lg:w-64 rounded-[24px] bg-[#2E2B34] pt-4 px-3 overflow-hidden border border-[#B7A9C5]/20">
                 <SafeImage
                   src={STUDIO_IMAGES.avatarLavender}
-                  alt="ELGIZA студиясынын лаванда түстөгү 3D каарманы"
+                  alt={t('ELGIZA студиясынын лаванда түстөгү 3D каарманы')}
                   fallbackTitle="ELGIZA"
                   fallbackTone="lavender"
                   className="w-full h-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.35)] animate-float-gentle select-none"
@@ -159,10 +172,10 @@ export function LeadFormSection({
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-[#25232A]">
-                        Арызыңыз WhatsApp үчүн даяр!
+                        {t('Арызыңыз WhatsApp үчүн даяр!')}
                       </h3>
                       <p className="mt-1 text-sm text-[#635B54]">
-                        Төмөнкү баскычты басып, даяр текстти WhatsApp аркылуу жөнөтүңүз.
+                        {t('Төмөнкү баскычты басып, даяр текстти WhatsApp аркылуу жөнөтүңүз.')}
                       </p>
                     </div>
                   </div>
@@ -179,7 +192,7 @@ export function LeadFormSection({
                       className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm font-medium hover:bg-[#3A3642] transition-colors min-h-[48px]"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
-                      <span>WhatsApp аркылуу жөнөтүү</span>
+                      <span>{t('WhatsApp аркылуу жөнөтүү')}</span>
                       <ArrowUpRight className="w-4 h-4 shrink-0" />
                     </a>
 
@@ -191,12 +204,12 @@ export function LeadFormSection({
                       {copied ? (
                         <>
                           <Check className="w-4 h-4 shrink-0" />
-                          <span>Көчүрүлдү</span>
+                          <span>{t('Көчүрүлдү')}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-4 h-4 shrink-0" />
-                          <span>Текстти көчүрүү</span>
+                          <span>{t('Текстти көчүрүү')}</span>
                         </>
                       )}
                     </button>
@@ -207,7 +220,7 @@ export function LeadFormSection({
                     onClick={handleReset}
                     className="text-sm font-medium text-[#635B54] hover:text-[#25232A] underline underline-offset-4 cursor-pointer"
                   >
-                    Маалыматтарды өзгөртүү
+                    {t('Маалыматтарды өзгөртүү')}
                   </button>
                 </div>
               ) : (
@@ -218,7 +231,7 @@ export function LeadFormSection({
                         htmlFor="lead-name"
                         className="block text-sm font-medium text-[#25232A] mb-2"
                       >
-                        Аты-жөнүңүз
+                        {t('Аты-жөнүңүз')}
                       </label>
                       <input
                         id="lead-name"
@@ -228,13 +241,13 @@ export function LeadFormSection({
                           setName(e.target.value);
                           if (errors.name) setErrors((prev) => ({...prev, name: undefined}));
                         }}
-                        placeholder="Мисалы, Айзада"
+                        placeholder={t('Мисалы, Айзада')}
                         className={`w-full rounded-[14px] bg-[#F5F1EB]/75 border px-4 py-3 text-sm sm:text-base text-[#25232A] placeholder:text-[#635B54]/60 focus:bg-[#FFFFFF] transition-colors min-h-[48px] ${
                           errors.name ? 'border-[#8E3B46]' : 'border-[#B7AAA0]/45'
                         }`}
                       />
                       {errors.name && (
-                        <p className="mt-1.5 text-xs text-[#8E3B46] font-medium">{errors.name}</p>
+                        <p className="mt-1.5 text-xs text-[#8E3B46] font-medium">{t(errors.name)}</p>
                       )}
                     </div>
 
@@ -243,7 +256,7 @@ export function LeadFormSection({
                         htmlFor="lead-phone"
                         className="block text-sm font-medium text-[#25232A] mb-2"
                       >
-                        Телефон / WhatsApp
+                        {t('Телефон / WhatsApp')}
                       </label>
                       <input
                         id="lead-phone"
@@ -259,7 +272,7 @@ export function LeadFormSection({
                         }`}
                       />
                       {errors.phone && (
-                        <p className="mt-1.5 text-xs text-[#8E3B46] font-medium">{errors.phone}</p>
+                        <p className="mt-1.5 text-xs text-[#8E3B46] font-medium">{t(errors.phone)}</p>
                       )}
                     </div>
                   </div>
@@ -267,7 +280,7 @@ export function LeadFormSection({
                   {/* Service selector */}
                   <div>
                     <span className="block text-sm font-medium text-[#25232A] mb-2">
-                      Кайсы кызмат керек?
+                      {t('Кайсы кызмат керек?')}
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {SERVICES.map((service) => {
@@ -283,7 +296,7 @@ export function LeadFormSection({
                                 : 'bg-[#F5F1EB]/65 text-[#25232A] border-[#B7AAA0]/40 hover:border-[#25232A]/45'
                             }`}
                           >
-                            {service.title}
+                            {t(service.title)}
                           </button>
                         );
                       })}
@@ -296,7 +309,7 @@ export function LeadFormSection({
                       htmlFor="lead-description"
                       className="block text-sm font-medium text-[#25232A] mb-2"
                     >
-                      Долбоор тууралуу кыскача
+                      {t('Долбоор тууралуу кыскача')}
                     </label>
                     <textarea
                       id="lead-description"
@@ -308,14 +321,14 @@ export function LeadFormSection({
                           setErrors((prev) => ({...prev, description: undefined}));
                         }
                       }}
-                      placeholder="Бизнесиңиз эмне жөнүндө, кандай сайт же веб-тиркеме керек?"
+                      placeholder={t('Бизнесиңиз эмне жөнүндө, кандай сайт же веб-тиркеме керек?')}
                       className={`w-full rounded-[14px] bg-[#F5F1EB]/75 border px-4 py-3 text-sm sm:text-base text-[#25232A] placeholder:text-[#635B54]/60 focus:bg-[#FFFFFF] transition-colors resize-none ${
                         errors.description ? 'border-[#8E3B46]' : 'border-[#B7AAA0]/45'
                       }`}
                     />
                     {errors.description && (
                       <p className="mt-1.5 text-xs text-[#8E3B46] font-medium">
-                        {errors.description}
+                        {t(errors.description)}
                       </p>
                     )}
                   </div>
@@ -325,7 +338,7 @@ export function LeadFormSection({
                     className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm sm:text-base font-medium hover:bg-[#3A3642] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer min-h-[52px] card-sheen"
                   >
                     <MessageCircle className="w-5 h-5 shrink-0" />
-                    <span>WhatsApp арыз даярдоо</span>
+                    <span>{t('WhatsApp арыз даярдоо')}</span>
                   </button>
                 </form>
               )}

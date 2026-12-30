@@ -1,3 +1,4 @@
+import {useLang} from '../i18n';
 import {useState, type MouseEvent} from 'react';
 import {ArrowUpRight, Eye, Globe} from 'lucide-react';
 import {
@@ -38,6 +39,7 @@ interface PortfolioCardProps {
 }
 
 function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: PortfolioCardProps) {
+  const {t} = useLang();
   const [tilt, setTilt] = useState({rx: 0, ry: 0, mx: 0, my: 0, active: false});
   const isReversed = index % 2 === 1;
   const tone = index === 0 ? 'cream' : index === 1 ? 'lavender' : 'blush';
@@ -94,7 +96,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
               </div>
               <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#F5F1EB]/75 bg-white/8 rounded-full px-3 py-0.5 truncate max-w-[75%]">
                 <Globe className="w-3 h-3 shrink-0 opacity-70" />
-                <span className="truncate">{project.domainLabel}</span>
+                <span className="truncate">{t(project.domainLabel)}</span>
               </div>
               <span className="w-6 shrink-0" aria-hidden="true" />
             </div>
@@ -103,7 +105,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
             <div className="rounded-[8px] overflow-hidden bg-[#EDE7DD] aspect-[16/10] relative">
               <SafeImage
                 src={project.desktopImage}
-                alt={`${project.title} — десктоп көрүнүшү`}
+                alt={`${project.title} — ${t('десктоп көрүнүшү')}`}
                 fallbackTitle={project.title}
                 fallbackTone={tone}
                 className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.05]"
@@ -111,12 +113,12 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
               <button
                 type="button"
                 onClick={() => onOpenPreview(project)}
-                aria-label={`${project.title} долбоорун чоңойтуп көрүү`}
+                aria-label={`${project.title} ${t('долбоорун чоңойтуп көрүү')}`}
                 className="absolute inset-0 bg-[#25232A]/0 hover:bg-[#25232A]/30 transition-colors duration-300 flex items-center justify-center opacity-0 hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
               >
                 <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] text-[#25232A] text-xs font-medium shadow-lg transition-transform duration-300 hover:scale-105">
                   <Eye className="w-3.5 h-3.5" />
-                  <span>Карап чыгуу</span>
+                  <span>{t('Карап чыгуу')}</span>
                 </span>
               </button>
             </div>
@@ -124,7 +126,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
 
           {/* Overlapping Mobile Mockup Frame with opposing parallax depth */}
           <div
-            aria-label={`${project.title} — мобилдик көрүнүшү`}
+            aria-label={`${project.title} — ${t('мобилдик көрүнүшү')}`}
             className="absolute right-3 sm:right-6 bottom-3 sm:bottom-5 w-[108px] sm:w-[138px] rounded-[20px] bg-[#25232A] p-1.5 shadow-2xl shadow-[#25232A]/24 border border-white/15 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
               transform: tilt.active
@@ -138,16 +140,16 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 className={`${project.mobilePreview.accentBg} ${project.mobilePreview.accentText} p-2.5 sm:p-3`}
               >
                 <p className="text-[8px] sm:text-[9px] opacity-75 leading-tight">
-                  {project.mobilePreview.subtitle}
+                  {t(project.mobilePreview.subtitle)}
                 </p>
                 <p className="text-[10px] sm:text-[11px] font-semibold mt-0.5 leading-tight truncate">
                   {project.mobilePreview.brand}
                 </p>
                 <p className="text-[8px] sm:text-[9px] opacity-85 mt-1.5 leading-snug line-clamp-2">
-                  {project.mobilePreview.heading}
+                  {t(project.mobilePreview.heading)}
                 </p>
                 <div className="mt-2 inline-block px-2 py-0.5 rounded-full bg-[#F5F1EB]/20 text-[8px] font-medium">
-                  {project.mobilePreview.ctaLabel}
+                  {t(project.mobilePreview.ctaLabel)}
                 </div>
               </div>
               <div className="p-2 space-y-1 bg-[#F5F1EB]">
@@ -156,7 +158,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                     key={line}
                     className="rounded-[6px] bg-[#FFFFFF] px-2 py-1 text-[8px] sm:text-[9px] text-[#25232A] font-medium truncate border border-[#B7AAA0]/20"
                   >
-                    {line}
+                    {t(line)}
                   </div>
                 ))}
               </div>
@@ -171,11 +173,11 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
           }`}
         >
           <p className="text-xs sm:text-sm text-[#635B54] font-medium">
-            <span>{project.categoryLabel}</span>
+            <span>{t(project.categoryLabel)}</span>
             <span aria-hidden="true" className="mx-2 text-[#B7A9C5]">
               ·
             </span>
-            <span>{project.statusNote}</span>
+            <span>{t(project.statusNote)}</span>
           </p>
 
           <h3 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-[#25232A]">
@@ -183,7 +185,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
           </h3>
 
           <p className="mt-3 text-sm sm:text-base text-[#635B54] leading-relaxed">
-            {project.description}
+            {t(project.description)}
           </p>
 
           <ul className="mt-5 pt-5 border-t border-[#B7AAA0]/30 space-y-2 text-sm text-[#25232A]">
@@ -192,7 +194,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 <span aria-hidden="true" className="text-[#B7AAA0] font-semibold">
                   —
                 </span>
-                <span>{item}</span>
+                <span>{t(item)}</span>
               </li>
             ))}
           </ul>
@@ -205,7 +207,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 rel="noopener noreferrer"
                 className="group/btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm font-medium hover:bg-[#3A3642] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap min-h-[44px] card-sheen"
               >
-                <span>Көрүү</span>
+                <span>{t('Көрүү')}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </a>
             ) : (
@@ -215,7 +217,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm font-medium hover:bg-[#3A3642] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px] card-sheen"
               >
                 <Eye className="w-4 h-4 shrink-0" />
-                <span>Көрүү</span>
+                <span>{t('Көрүү')}</span>
               </button>
             )}
 
@@ -224,7 +226,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
               onClick={() => onOrderSimilar(project.relatedService, project.title)}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#B7AAA0] text-[#25232A] text-sm font-medium hover:border-[#25232A] hover:bg-[#F5F1EB] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px]"
             >
-              <span>Ушундай чечим буйрутма берүү</span>
+              <span>{t('Ушундай чечим буйрутма берүү')}</span>
             </button>
           </div>
         </div>
@@ -234,6 +236,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
 }
 
 export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSectionProps) {
+  const {t} = useLang();
   const [filter, setFilter] = useState<ProjectCategory>('all');
 
   const visibleProjects =
@@ -256,7 +259,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
                   key={`${dupIndex}-${item}`}
                   className="inline-flex items-center text-xs sm:text-sm font-medium text-[#635B54] tracking-wide whitespace-nowrap"
                 >
-                  <span className="px-6">{item}</span>
+                  <span className="px-6">{t(item)}</span>
                   <span className="text-[#B7A9C5]">·</span>
                 </span>
               ))}
@@ -270,16 +273,16 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
             <p className="text-xs sm:text-sm font-medium text-[#635B54] mb-3">
-              Портфолио · Чыныгы долбоорлор
+              {t('Портфолио · Чыныгы долбоорлор')}
             </p>
             <h2 className="text-[clamp(1.85rem,3.4vw,2.9rem)] font-semibold tracking-tight leading-[1.12] text-[#25232A] text-balance">
-              Аткарылган иштерибиз
+              {t('Аткарылган иштерибиз')}
             </h2>
           </div>
 
           <div
             role="tablist"
-            aria-label="Долбоорлорду чыпкалоо"
+            aria-label={t('Долбоорлорду чыпкалоо')}
             className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FFFFFF] border border-[#B7AAA0]/35 self-start md:self-auto"
           >
             {FILTER_TABS.map((tab) => {
@@ -297,7 +300,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
                       : 'text-[#635B54] hover:text-[#25232A]'
                   }`}
                 >
-                  {tab.label}
+                  {t(tab.label)}
                 </button>
               );
             })}
@@ -322,10 +325,10 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
           <div className="rounded-[24px] bg-[#25232A] text-[#F5F1EB] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
-                Веб-тиркеме түзүүнү каалайсызбы?
+                {t('Веб-тиркеме түзүүнү каалайсызбы?')}
               </h3>
               <p className="mt-1.5 text-sm sm:text-base text-[#F5F1EB]/75">
-                Бизнесиңизге ылайыктуу жеке онлайн-система же башкаруу панели тууралуу сүйлөшөлү.
+                {t('Бизнесиңизге ылайыктуу жеке онлайн-система же башкаруу панели тууралуу сүйлөшөлү.')}
               </p>
             </div>
             <button
@@ -333,7 +336,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
               onClick={() => onOrderSimilar('webapps', 'Веб-тиркеме')}
               className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#D8C8B5] text-[#25232A] text-sm font-semibold hover:bg-[#E8DFD3] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer min-h-[48px]"
             >
-              <span>Долбоорду баштоо</span>
+              <span>{t('Долбоорду баштоо')}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>

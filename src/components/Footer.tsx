@@ -1,7 +1,9 @@
+import {useLang} from '../i18n';
 import {ArrowUpRight} from 'lucide-react';
 import {PORTFOLIO_PROJECTS, STUDIO_CONFIG} from '../data/studio';
 
 export function Footer() {
+  const {t} = useLang();
   const year = new Date().getFullYear();
 
   return (
@@ -15,19 +17,19 @@ export function Footer() {
             {STUDIO_CONFIG.brandName}
           </a>
           <p className="mt-1 text-xs text-[#F5F1EB]/60">
-            Идеяңызды заманбап санариптик чечимге айландырабыз
+            {t('Идеяңызды заманбап санариптик чечимге айландырабыз')}
           </p>
         </div>
 
-        <nav aria-label="Төмөнкү навигация" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+        <nav aria-label={t('Төмөнкү навигация')} className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
           <a href="#services" className="hover:text-[#F5F1EB] transition-colors link-editorial">
-            Кызматтар
+            {t('Кызматтар')}
           </a>
           <a href="#portfolio" className="hover:text-[#F5F1EB] transition-colors link-editorial">
-            Долбоорлор
+            {t('Долбоорлор')}
           </a>
           <a href="#process" className="hover:text-[#F5F1EB] transition-colors link-editorial">
-            Процесс
+            {t('Процесс')}
           </a>
           {PORTFOLIO_PROJECTS.filter((p) => p.liveUrl).map((p) => (
             <a

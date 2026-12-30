@@ -1,9 +1,11 @@
+import {useLang} from '../i18n';
 import {PROCESS_STEPS, STUDIO_IMAGES} from '../data/studio';
 import {useScrollOffset} from '../hooks/useScrollParallax';
 import {Reveal} from './Reveal';
 import {SafeImage} from './SafeImage';
 
 export function ProcessSection() {
+  const {t} = useLang();
   const archDrift = useScrollOffset(0.025, 22);
 
   return (
@@ -14,10 +16,10 @@ export function ProcessSection() {
           <div className="lg:col-span-7 flex flex-col justify-between">
             <Reveal>
               <p className="text-xs sm:text-sm font-medium text-[#635B54] mb-3">
-                Иш процесси · Тактык жана эстетика
+                {t('Иш процесси · Тактык жана эстетика')}
               </p>
               <h2 className="text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold tracking-tight leading-[1.12] text-[#25232A] text-balance">
-                Идеядан даяр санариптик продуктуга чейин
+                {t('Идеядан даяр санариптик продуктуга чейин')}
               </h2>
             </Reveal>
 
@@ -28,8 +30,8 @@ export function ProcessSection() {
                     <span className="text-xs font-semibold tabular-nums text-[#7B6E87] tracking-wider">
                       {item.step}.
                     </span>
-                    <h3 className="mt-2 text-lg font-semibold text-[#25232A]">{item.title}</h3>
-                    <p className="mt-2 text-sm text-[#635B54] leading-relaxed">{item.text}</p>
+                    <h3 className="mt-2 text-lg font-semibold text-[#25232A]">{t(item.title)}</h3>
+                    <p className="mt-2 text-sm text-[#635B54] leading-relaxed">{t(item.text)}</p>
                   </li>
                 </Reveal>
               ))}
@@ -47,17 +49,16 @@ export function ProcessSection() {
               <div className="relative z-10 flex-1 flex items-end justify-center pt-6 px-4 animate-float-doll">
                 <SafeImage
                   src={STUDIO_IMAGES.avatarCreamCoat}
-                  alt="ELGIZA студиясынын крем пальтолуу 3D каарманы"
-                  fallbackTitle="ELGIZA визуалдык стили"
+                  alt={t('ELGIZA студиясынын крем пальтолуу 3D каарманы')}
+                  fallbackTitle={t('ELGIZA визуалдык стили')}
                   fallbackTone="cream"
                   className="max-h-[380px] sm:max-h-[420px] w-auto object-contain object-bottom drop-shadow-[0_22px_30px_rgba(37,35,42,0.18)] transition-transform duration-700 ease-out group-hover:scale-[1.03] select-none"
                 />
               </div>
               <div className="relative z-20 bg-[#25232A] px-6 py-5 border-t border-white/10">
-                <p className="text-xs text-[#D8C8B5]">Фирмалык визуалдык стиль</p>
+                <p className="text-xs text-[#D8C8B5]">{t('Фирмалык визуалдык стиль')}</p>
                 <p className="mt-1 text-sm font-medium text-[#F5F1EB] leading-snug">
-                  3D-каармандар — биздин студиянын таанымал декоративдик белгиси. Негизги продуктубуз
-                  — сиздин бизнесиңиз үчүн иштей турган сайттар жана веб-системалар.
+                  {t('3D-каармандар — биздин студиянын таанымал декоративдик белгиси. Негизги продуктубуз — сиздин бизнесиңиз үчүн иштей турган сайттар жана веб-системалар.')}
                 </p>
               </div>
             </div>

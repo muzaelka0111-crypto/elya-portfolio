@@ -1,3 +1,4 @@
+import {useLang} from '../i18n';
 import {useState, type MouseEvent} from 'react';
 import {ArrowDownRight, ArrowUpRight, MonitorSmartphone} from 'lucide-react';
 import {FOCUS_DISTRIBUTION, STUDIO_CONFIG, STUDIO_IMAGES} from '../data/studio';
@@ -11,6 +12,7 @@ interface HeroProps {
 }
 
 export function Hero({onDiscussClick}: HeroProps) {
+  const {t} = useLang();
   const [parallax, setParallax] = useState({x: 0, y: 0, lx: 50, ly: 45, active: false});
   const scrollDrift = useScrollOffset(0.06, 28);
 
@@ -48,7 +50,7 @@ export function Hero({onDiscussClick}: HeroProps) {
             <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.09] tracking-tight text-[#25232A] text-balance">
               <span className="block overflow-hidden pb-1">
                 <span className="animate-line-rise" style={{animationDelay: '240ms'}}>
-                  Сиздин идеяңыз —
+                  {t('Сиздин идеяңыз —')}
                 </span>
               </span>
               <span className="block overflow-hidden pb-1.5">
@@ -56,7 +58,7 @@ export function Hero({onDiscussClick}: HeroProps) {
                   className="animate-line-rise font-editorial italic font-normal text-[#5E544E]"
                   style={{animationDelay: '380ms'}}
                 >
-                  биздин санариптик чечим
+                  {t('биздин санариптик чечим')}
                 </span>
               </span>
             </h1>
@@ -65,8 +67,7 @@ export function Hero({onDiscussClick}: HeroProps) {
               className="mt-6 text-base sm:text-lg leading-relaxed text-[#635B54] max-w-[52ch] animate-hero-enter"
               style={{animationDelay: '520ms'}}
             >
-              Бизнесиңиз үчүн заманбап сайттарды, веб-тиркемелерди жана онлайн-системаларды иштеп
-              чыгабыз.
+              {t('Бизнесиңиз үчүн заманбап сайттарды, веб-тиркемелерди жана онлайн-системаларды иштеп чыгабыз.')}
             </p>
 
             <div
@@ -78,7 +79,7 @@ export function Hero({onDiscussClick}: HeroProps) {
                 onClick={onDiscussClick}
                 className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-medium text-[#F5F1EB] bg-[#25232A] rounded-full hover:bg-[#3A3642] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#25232A]/16 active:translate-y-0 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[48px] card-sheen"
               >
-                <span>Долбоорду талкуулоо</span>
+                <span>{t('Долбоорду талкуулоо')}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
@@ -86,7 +87,7 @@ export function Hero({onDiscussClick}: HeroProps) {
                 href="#portfolio"
                 className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-medium text-[#25232A] border border-[#B7AAA0] rounded-full hover:border-[#25232A] hover:bg-[#FFFFFF]/80 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap min-h-[48px]"
               >
-                <span>Иштерибизди көрүү</span>
+                <span>{t('Иштерибизди көрүү')}</span>
                 <ArrowDownRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
             </div>
@@ -95,11 +96,11 @@ export function Hero({onDiscussClick}: HeroProps) {
               className="mt-7 text-xs sm:text-sm text-[#635B54] animate-hero-enter"
               style={{animationDelay: '740ms'}}
             >
-              Идеяңызды заманбап санариптик чечимге айландырабыз
+              {t('Идеяңызды заманбап санариптик чечимге айландырабыз')}
               <span aria-hidden="true" className="mx-2 text-[#B7AAA0]">
                 ·
               </span>
-              {STUDIO_CONFIG.location}
+              {t(STUDIO_CONFIG.location)}
             </p>
           </div>
 
@@ -154,7 +155,7 @@ export function Hero({onDiscussClick}: HeroProps) {
                 <div className="w-full h-full flex items-end justify-center animate-float-doll">
                   <SafeImage
                     src={STUDIO_IMAGES.avatarWhiteSuit}
-                    alt="ELGIZA студиясынын фирмалык 3D каарманы"
+                    alt={t('ELGIZA студиясынын фирмалык 3D каарманы')}
                     fallbackTitle="ELGIZA"
                     fallbackTone="cream"
                     className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_24px_30px_rgba(37,35,42,0.18)] select-none"
@@ -188,17 +189,17 @@ export function Hero({onDiscussClick}: HeroProps) {
                       <div className="aspect-[16/10] w-full relative">
                         <SafeImage
                           src={STUDIO_IMAGES.auraDental}
-                          alt="Ноутбук экранында заманбап веб-сайт үлгүсү"
-                          fallbackTitle="Веб-сайт үлгүсү"
+                          alt={t('Ноутбук экранында заманбап веб-сайт үлгүсү')}
+                          fallbackTitle={t('Веб-сайт үлгүсү')}
                           fallbackTone="cream"
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#25232A]/85 via-[#25232A]/40 to-transparent px-3 py-2.5">
                           <p className="text-[11px] font-medium text-[#F5F1EB] leading-tight">
-                            Бизнес веб-сайттары
+                            {t('Бизнес веб-сайттары')}
                           </p>
                           <p className="text-[10px] text-[#F5F1EB]/80 mt-0.5">
-                            Десктоп · Мобилдик адаптив
+                            {t('Десктоп · Мобилдик адаптив')}
                           </p>
                         </div>
                       </div>
@@ -222,10 +223,10 @@ export function Hero({onDiscussClick}: HeroProps) {
                       className="w-4 h-4 text-[#635B54] shrink-0"
                       strokeWidth={1.75}
                     />
-                    <span className="text-xs font-semibold whitespace-nowrap">Адаптивдүү дизайн</span>
+                    <span className="text-xs font-semibold whitespace-nowrap">{t('Адаптивдүү дизайн')}</span>
                   </div>
                   <p className="text-[11px] text-[#635B54] mt-0.5 leading-snug">
-                    Instagram &amp; телефонго ыңгайлуу
+                    {t('Instagram & телефонго ыңгайлуу')}
                   </p>
                 </div>
               </div>
@@ -238,7 +239,7 @@ export function Hero({onDiscussClick}: HeroProps) {
                 }}
               >
                 <p className="text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
-                  Сайт · Интернет-дүкөн · Веб-тиркеме
+                  {t('Сайт · Интернет-дүкөн · Веб-тиркеме')}
                 </p>
               </div>
             </div>
@@ -259,10 +260,10 @@ export function Hero({onDiscussClick}: HeroProps) {
                 />
                 <div>
                   <h2 className="text-sm sm:text-base font-semibold text-[#25232A] leading-snug">
-                    {item.label}
+                    {t(item.label)}
                   </h2>
                   <p className="text-xs sm:text-sm text-[#635B54] mt-1 leading-relaxed">
-                    {item.note}
+                    {t(item.note)}
                   </p>
                 </div>
               </Reveal>

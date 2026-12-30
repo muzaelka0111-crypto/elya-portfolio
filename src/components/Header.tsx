@@ -1,3 +1,4 @@
+import {useLang} from '../i18n';
 import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 import {STUDIO_CONFIG} from '../data/studio';
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 ];
 
 export function Header({onDiscussClick}: HeaderProps) {
+  const {t, lang, setLang} = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -59,7 +61,7 @@ export function Header({onDiscussClick}: HeaderProps) {
 
         {/* Zone 2: 4 single-line navigation links */}
         <nav
-          aria-label="Негизги навигация"
+          aria-label={t('Негизги навигация')}
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#635B54]"
         >
           {NAV_LINKS.map((link) => (
@@ -68,24 +70,46 @@ export function Header({onDiscussClick}: HeaderProps) {
               href={link.href}
               className="whitespace-nowrap shrink-0 hover:text-[#25232A] transition-colors duration-200 link-editorial"
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
         </nav>
 
         {/* Zone 3: 1 primary action + compact mobile menu trigger */}
         <div className="flex items-center gap-2 shrink-0">
+          <div
+            role="group"
+            aria-label={t('Тилди тандоо')}
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[#B7AAA0]/45"
+          >
+            {(['ky', 'ru'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+                className={`min-w-[38px] min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  lang === code
+                    ? 'bg-[#25232A] text-[#F5F1EB]'
+                    : 'text-[#635B54] hover:text-[#25232A]'
+                }`}
+              >
+                {code === 'ky' ? 'KG' : 'RU'}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={handleCtaClick}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#F5F1EB] bg-[#25232A] rounded-full hover:bg-[#3A3642] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#25232A]/15 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Талкуулоо
+            {t('Талкуулоо')}
           </button>
 
           <button
             type="button"
-            aria-label={menuOpen ? 'Менюну жабуу' : 'Менюну ачуу'}
+            aria-label={t(menuOpen ? 'Менюну жабуу' : 'Менюну ачуу')}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
             className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#25232A] hover:bg-[#25232A]/6 transition-colors cursor-pointer"
@@ -109,7 +133,7 @@ export function Header({onDiscussClick}: HeaderProps) {
       {/* Animated mobile navigation drawer */}
       {menuOpen && (
         <div className="md:hidden border-t border-[#B7AAA0]/30 bg-[#F5F1EB] px-5 py-5 animate-device-swap">
-          <nav className="flex flex-col gap-1" aria-label="Мобилдик навигация">
+          <nav className="flex flex-col gap-1" aria-label={t('Мобилдик навигация')}>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -117,7 +141,7 @@ export function Header({onDiscussClick}: HeaderProps) {
                 onClick={handleLinkClick}
                 className="py-3 px-2 text-base font-medium text-[#25232A] border-b border-[#B7AAA0]/25 last:border-b-0"
               >
-                {link.label}
+                {t(link.label)}
               </a>
             ))}
           </nav>
@@ -126,7 +150,7 @@ export function Header({onDiscussClick}: HeaderProps) {
             onClick={handleCtaClick}
             className="mt-4 w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-[#F5F1EB] bg-[#25232A] rounded-full hover:bg-[#3A3642] transition-colors cursor-pointer"
           >
-            Долбоорду талкуулоо
+            {t('Долбоорду талкуулоо')}
           </button>
         </div>
       )}

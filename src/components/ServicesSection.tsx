@@ -1,3 +1,4 @@
+import {useLang} from '../i18n';
 import {ArrowUpRight, Check} from 'lucide-react';
 import {SERVICES, STUDIO_IMAGES, type ServiceId} from '../data/studio';
 import {Reveal} from './Reveal';
@@ -63,6 +64,7 @@ const SURFACE_STYLES: Record<
 };
 
 export function ServicesSection({onSelectService}: ServicesSectionProps) {
+  const {t} = useLang();
   return (
     <section id="services" className="py-16 md:py-24 border-t border-[#B7AAA0]/30">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
@@ -70,16 +72,15 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 md:mb-14">
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-medium text-[#635B54] mb-3">
-              Кызматтар · Негизги багыттар
+              {t('Кызматтар · Негизги багыттар')}
             </p>
             <h2 className="text-[clamp(1.85rem,3.4vw,2.9rem)] font-semibold tracking-tight leading-[1.12] text-[#25232A] text-balance">
-              Биз эмне жасайбыз?
+              {t('Биз эмне жасайбыз?')}
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-[#635B54] leading-relaxed">
-              Биздин негизги ишибиз — бизнес үчүн натыйжалуу сайттар, онлайн-дүкөндөр жана
-              веб-тиркемелер. AI жана 3D визуал болсо брендиңизди айырмалап турган кошумча күч.
+              {t('Биздин негизги ишибиз — бизнес үчүн натыйжалуу сайттар, онлайн-дүкөндөр жана веб-тиркемелер. AI жана 3D визуал болсо брендиңизди айырмалап турган кошумча күч.')}
             </p>
           </div>
         </Reveal>
@@ -109,17 +110,17 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
                       >
                         {service.number}.
                       </span>
-                      <span className={`text-xs sm:text-sm ${style.tag}`}>{service.shortTag}</span>
+                      <span className={`text-xs sm:text-sm ${style.tag}`}>{t(service.shortTag)}</span>
                     </div>
 
                     <h3
                       className={`text-xl sm:text-2xl font-semibold tracking-tight leading-snug ${style.title}`}
                     >
-                      {service.title}
+                      {t(service.title)}
                     </h3>
 
                     <p className={`mt-3 text-sm sm:text-base leading-relaxed max-w-[54ch] ${style.desc}`}>
-                      {service.description}
+                      {t(service.description)}
                     </p>
 
                     <ul className={`mt-6 space-y-2.5 text-sm ${style.list}`}>
@@ -129,7 +130,7 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
                             className={`w-4 h-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 ${style.check}`}
                             strokeWidth={2}
                           />
-                          <span>{item}</span>
+                          <span>{t(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -141,7 +142,7 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
                       onClick={() => onSelectService(service.id)}
                       className={`group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap cursor-pointer min-h-[44px] ${style.button}`}
                     >
-                      <span>Буйрутма берүү</span>
+                      <span>{t('Буйрутма берүү')}</span>
                       <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </button>
                   </div>
@@ -156,17 +157,17 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
           <div className="group relative rounded-[26px] bg-[#E9E0D3] border border-[#B7AAA0]/35 px-6 py-7 sm:px-10 sm:py-8 overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 transition-transform duration-300 hover:-translate-y-0.5">
             <div className="relative z-10 max-w-[540px]">
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#25232A]">
-                Бизнесиңиз үчүн сайт керекпи?
+                {t('Бизнесиңиз үчүн сайт керекпи?')}
               </h3>
               <p className="mt-1.5 text-sm sm:text-base text-[#4B4540]">
-                Идеяңызды кыскача айтып бериңиз — сизге ылайыктуу түзүлүштү жана сунушту даярдайбыз.
+                {t('Идеяңызды кыскача айтып бериңиз — сизге ылайыктуу түзүлүштү жана сунушту даярдайбыз.')}
               </p>
               <button
                 type="button"
                 onClick={() => onSelectService('websites')}
                 className="group/btn mt-5 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm font-medium hover:bg-[#3A3642] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer min-h-[48px] card-sheen"
               >
-                <span>Консультация алуу</span>
+                <span>{t('Консультация алуу')}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </button>
             </div>
@@ -174,7 +175,7 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
             <div className="relative z-10 md:absolute md:right-8 md:bottom-0 w-44 sm:w-52 md:w-56 self-center md:self-auto pointer-events-none">
               <SafeImage
                 src={STUDIO_IMAGES.avatarPortrait}
-                alt="ELGIZA студиясынын 3D каарманы"
+                alt={t('ELGIZA студиясынын 3D каарманы')}
                 fallbackTitle="ELGIZA"
                 fallbackTone="blush"
                 className="w-full h-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(37,35,42,0.16)] transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:-translate-y-1 select-none"

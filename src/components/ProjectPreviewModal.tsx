@@ -1,3 +1,4 @@
+import {useLang} from '../i18n';
 import {useEffect, useState} from 'react';
 import {ArrowUpRight, Globe, Monitor, Smartphone, X} from 'lucide-react';
 import type {PortfolioProject, ServiceId} from '../data/studio';
@@ -14,6 +15,7 @@ export function ProjectPreviewModal({
   onClose,
   onOrderSimilar,
 }: ProjectPreviewModalProps) {
+  const {t} = useLang();
   const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
 
   useEffect(() => {
@@ -49,11 +51,11 @@ export function ProjectPreviewModal({
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#B7AAA0]/30">
           <div>
             <p className="text-xs sm:text-sm text-[#635B54]">
-              <span>{project.categoryLabel}</span>
+              <span>{t(project.categoryLabel)}</span>
               <span aria-hidden="true" className="mx-2 text-[#B7A9C5]">
                 ·
               </span>
-              <span>{project.statusNote}</span>
+              <span>{t(project.statusNote)}</span>
             </p>
             <h3
               id="preview-modal-title"
@@ -65,7 +67,7 @@ export function ProjectPreviewModal({
 
           <button
             type="button"
-            aria-label="Терезени жабуу"
+            aria-label={t('Терезени жабуу')}
             onClick={onClose}
             className="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFFFFF] border border-[#B7AAA0]/30 text-[#25232A] hover:bg-[#25232A] hover:text-[#F5F1EB] transition-colors shrink-0 cursor-pointer"
           >
@@ -86,7 +88,7 @@ export function ProjectPreviewModal({
               }`}
             >
               <Monitor className="w-4 h-4" />
-              <span>Компьютер</span>
+              <span>{t('Компьютер')}</span>
             </button>
             <button
               type="button"
@@ -98,13 +100,13 @@ export function ProjectPreviewModal({
               }`}
             >
               <Smartphone className="w-4 h-4" />
-              <span>Телефон</span>
+              <span>{t('Телефон')}</span>
             </button>
           </div>
 
           <div className="inline-flex items-center gap-1.5 text-xs text-[#635B54]">
             <Globe className="w-3.5 h-3.5" />
-            <span>{project.domainLabel}</span>
+            <span>{t(project.domainLabel)}</span>
           </div>
         </div>
 
@@ -123,7 +125,7 @@ export function ProjectPreviewModal({
               <div className="rounded-[8px] overflow-hidden aspect-[16/9] bg-[#FFFFFF]">
                 <SafeImage
                   src={project.desktopImage}
-                  alt={`${project.title} — толук десктоп көрүнүшү`}
+                  alt={`${project.title} — ${t('толук десктоп көрүнүшү')}`}
                   fallbackTitle={project.title}
                   className="w-full h-full object-cover"
                 />
@@ -139,13 +141,13 @@ export function ProjectPreviewModal({
                 <div
                   className={`${project.mobilePreview.accentBg} ${project.mobilePreview.accentText} p-5`}
                 >
-                  <p className="text-[11px] opacity-80">{project.mobilePreview.subtitle}</p>
+                  <p className="text-[11px] opacity-80">{t(project.mobilePreview.subtitle)}</p>
                   <p className="text-lg font-semibold mt-0.5">{project.mobilePreview.brand}</p>
                   <p className="text-sm opacity-90 mt-3 leading-snug">
-                    {project.mobilePreview.heading}
+                    {t(project.mobilePreview.heading)}
                   </p>
                   <div className="mt-4 inline-flex px-3.5 py-1.5 rounded-full bg-[#F5F1EB]/20 text-xs font-medium">
-                    {project.mobilePreview.ctaLabel}
+                    {t(project.mobilePreview.ctaLabel)}
                   </div>
                 </div>
                 <div className="p-4 space-y-2">
@@ -154,7 +156,7 @@ export function ProjectPreviewModal({
                       key={line}
                       className="rounded-[12px] bg-[#FFFFFF] border border-[#B7AAA0]/25 px-3.5 py-2.5 text-xs font-medium text-[#25232A]"
                     >
-                      {line}
+                      {t(line)}
                     </div>
                   ))}
                 </div>
@@ -165,7 +167,7 @@ export function ProjectPreviewModal({
 
         {/* Description & actions */}
         <p className="mt-6 text-sm sm:text-base text-[#635B54] leading-relaxed">
-          {project.description}
+          {t(project.description)}
         </p>
 
         <div className="mt-6 pt-5 border-t border-[#B7AAA0]/30 flex flex-wrap items-center justify-between gap-3">
@@ -177,7 +179,7 @@ export function ProjectPreviewModal({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25232A] text-[#F5F1EB] text-sm font-medium hover:bg-[#3A3642] transition-colors whitespace-nowrap min-h-[44px]"
               >
-                <span>Түз шилтемени ачуу</span>
+                <span>{t('Түз шилтемени ачуу')}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
@@ -189,7 +191,7 @@ export function ProjectPreviewModal({
               }}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#B7AAA0] text-[#25232A] text-sm font-medium hover:border-[#25232A] hover:bg-[#FFFFFF] transition-colors whitespace-nowrap cursor-pointer min-h-[44px]"
             >
-              <span>Ушундай чечим буйрутма берүү</span>
+              <span>{t('Ушундай чечим буйрутма берүү')}</span>
             </button>
           </div>
           <button
@@ -197,7 +199,7 @@ export function ProjectPreviewModal({
             onClick={onClose}
             className="text-sm font-medium text-[#635B54] hover:text-[#25232A] px-3 py-2 cursor-pointer"
           >
-            Жабуу
+            {t('Жабуу')}
           </button>
         </div>
       </div>

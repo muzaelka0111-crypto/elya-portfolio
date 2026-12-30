@@ -179,7 +179,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     categoryLabel: 'Веб-тиркеме · Санариптик жумуш мейкиндиги',
     categoryKey: 'webapp',
     relatedService: 'webapps',
-    domainLabel: 'depter · Веб-тиркеме',
+    domainLabel: 'depter-pi.vercel.app',
+    liveUrl: 'https://depter-pi.vercel.app',
     desktopImage: STUDIO_IMAGES.depter,
     description:
       'Күндөлүк жазууларды, иштерди жана маалыматтарды бир жерден ыңгайлуу жүргүзүү үчүн жасалган минималисттик веб-тиркеме. Жөнөкөй интерфейси тез иштөөгө шарт түзөт.',
@@ -247,15 +248,17 @@ export function buildWhatsAppUrl(params: {
   phone: string;
   serviceTitle: string;
   description: string;
+  t: (text: string) => string;
 }): { url: string; message: string } {
+  const {t} = params;
   const lines = [
-    'Саламатсызбы, ELGIZA студиясы!',
+    t('Саламатсызбы, ELGIZA студиясы!'),
     '',
-    `Аты-жөнү: ${params.name.trim()}`,
-    `Байланыш (WhatsApp/тел): ${params.phone.trim()}`,
-    `Керектүү кызмат: ${params.serviceTitle}`,
+    `${t('Аты-жөнү')}: ${params.name.trim()}`,
+    `${t('Байланыш (WhatsApp/тел)')}: ${params.phone.trim()}`,
+    `${t('Керектүү кызмат')}: ${params.serviceTitle}`,
     '',
-    `Долбоор тууралуу:`,
+    t('Долбоор тууралуу:'),
     params.description.trim(),
   ];
   const message = lines.join('\n');
