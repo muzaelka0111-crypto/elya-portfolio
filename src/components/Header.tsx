@@ -49,12 +49,12 @@ export function Header({onDiscussClick}: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F5F1EB]/92 backdrop-blur-md border-b border-[#B7AAA0]/30">
+    <header className="sticky top-0 z-40 bg-[#29212D]/92 backdrop-blur-md border-b border-[#C4A77D]/20 text-[#F5F0E9]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
           href="#top"
-          className="text-lg font-bold tracking-[0.14em] text-[#25232A] whitespace-nowrap shrink-0 hover:opacity-75 transition-opacity"
+          className="text-lg font-bold tracking-[0.14em] text-[#F5F0E9] whitespace-nowrap shrink-0 hover:opacity-75 transition-opacity"
         >
           {STUDIO_CONFIG.brandName}
         </a>
@@ -62,13 +62,13 @@ export function Header({onDiscussClick}: HeaderProps) {
         {/* Zone 2: 4 single-line navigation links */}
         <nav
           aria-label={t('Негизги навигация')}
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#635B54]"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#F5F0E9]/70"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 hover:text-[#25232A] transition-colors duration-200 link-editorial"
+              className="whitespace-nowrap shrink-0 hover:text-[#C4A77D] transition-colors duration-200 link-editorial"
             >
               {t(link.label)}
             </a>
@@ -80,7 +80,7 @@ export function Header({onDiscussClick}: HeaderProps) {
           <div
             role="group"
             aria-label={t('Тилди тандоо')}
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[#B7AAA0]/45"
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[#C4A77D]/45"
           >
             {(['ky', 'ru'] as const).map((code) => (
               <button
@@ -90,8 +90,8 @@ export function Header({onDiscussClick}: HeaderProps) {
                 onClick={() => setLang(code)}
                 className={`min-w-[38px] min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   lang === code
-                    ? 'bg-[#25232A] text-[#F5F1EB]'
-                    : 'text-[#635B54] hover:text-[#25232A]'
+                    ? 'bg-[#C4A77D] text-[#191719]'
+                    : 'text-[#F5F0E9]/70 hover:text-[#F5F0E9]'
                 }`}
               >
                 {code === 'ky' ? 'KG' : 'RU'}
@@ -102,7 +102,7 @@ export function Header({onDiscussClick}: HeaderProps) {
           <button
             type="button"
             onClick={handleCtaClick}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#F5F1EB] bg-[#25232A] rounded-full hover:bg-[#3A3642] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#25232A]/15 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#191719] bg-[#C4A77D] rounded-full hover:bg-[#F5F0E9] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#29212D]/15 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t('Талкуулоо')}
           </button>
@@ -112,7 +112,7 @@ export function Header({onDiscussClick}: HeaderProps) {
             aria-label={t(menuOpen ? 'Менюну жабуу' : 'Менюну ачуу')}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#25232A] hover:bg-[#25232A]/6 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#F5F0E9] hover:bg-[#F5F0E9]/10 transition-colors cursor-pointer"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -125,21 +125,21 @@ export function Header({onDiscussClick}: HeaderProps) {
         className="h-[2px] w-full bg-transparent overflow-hidden pointer-events-none"
       >
         <div
-          className="h-full bg-[#B7A9C5] origin-left transition-transform duration-100 ease-out"
+          className="h-full bg-[#80677F] origin-left transition-transform duration-100 ease-out"
           style={{transform: `scaleX(${scrollProgress})`}}
         />
       </div>
 
       {/* Animated mobile navigation drawer */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#B7AAA0]/30 bg-[#F5F1EB] px-5 py-5 animate-device-swap">
+        <div className="md:hidden border-t border-[#C4A77D]/30 bg-[#29212D] px-5 py-5 animate-device-swap">
           <nav className="flex flex-col gap-1" aria-label={t('Мобилдик навигация')}>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={handleLinkClick}
-                className="py-3 px-2 text-base font-medium text-[#25232A] border-b border-[#B7AAA0]/25 last:border-b-0"
+                className="py-3 px-2 text-base font-medium text-[#F5F0E9] border-b border-[#C4A77D]/25 last:border-b-0"
               >
                 {t(link.label)}
               </a>
@@ -148,7 +148,7 @@ export function Header({onDiscussClick}: HeaderProps) {
           <button
             type="button"
             onClick={handleCtaClick}
-            className="mt-4 w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-[#F5F1EB] bg-[#25232A] rounded-full hover:bg-[#3A3642] transition-colors cursor-pointer"
+            className="mt-4 w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-[#191719] bg-[#C4A77D] rounded-full hover:bg-[#F5F0E9] transition-colors cursor-pointer"
           >
             {t('Долбоорду талкуулоо')}
           </button>

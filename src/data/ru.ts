@@ -1,6 +1,7 @@
 // Russian translations. Key: the Kyrgyz text exactly as it is written in the code.
 export const RU: Record<string, string> = {
   // Header, footer
+  'Өткөрүп жиберүү': 'Пропустить',
   'Кызматтар': 'Услуги',
   'Долбоорлор': 'Проекты',
   'Процесс': 'Процесс',

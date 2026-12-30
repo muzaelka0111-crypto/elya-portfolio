@@ -1,7 +1,12 @@
 import {useEffect, useState} from 'react';
-import {STUDIO_CONFIG} from '../data/studio';
+import {STUDIO_CONFIG, STUDIO_IMAGES} from '../data/studio';
+import {useLang} from '../i18n';
+
+const LEAVE_AT = 2100;
+const DONE_AT = 2700;
 
 export function IntroOverlay() {
+  const {t} = useLang();
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(() => {
     if (typeof window === 'undefined') return 'done';
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return 'done';
@@ -14,56 +19,77 @@ export function IntroOverlay() {
   });
 
   useEffect(() => {
-    if (phase === 'done') return;
+    if (phase !== 'visible') return;
+    document.documentElement.setAttribute('data-intro', '');
+    const timer = window.setTimeout(() => setPhase('leaving'), LEAVE_AT);
+    const skip = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPhase('leaving');
+    };
+    window.addEventListener('keydown', skip);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', skip);
+    };
+  }, [phase]);
 
+  useEffect(() => {
+    if (phase !== 'leaving') return;
     try {
       sessionStorage.setItem('elgiza_intro_seen', '1');
     } catch {
       // Ignore storage access errors
     }
-
-    const leaveTimer = window.setTimeout(() => {
-      setPhase('leaving');
-    }, 820);
-
-    const doneTimer = window.setTimeout(() => {
-      setPhase('done');
-    }, 1320);
-
-    return () => {
-      window.clearTimeout(leaveTimer);
-      window.clearTimeout(doneTimer);
-    };
+    document.documentElement.removeAttribute('data-intro');
+    const timer = window.setTimeout(() => setPhase('done'), DONE_AT - LEAVE_AT);
+    return () => window.clearTimeout(timer);
   }, [phase]);
 
   if (phase === 'done') return null;
 
   return (
     <div
-      aria-hidden="true"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F1EB] pointer-events-none transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        phase === 'leaving' ? 'opacity-0' : 'opacity-100'
+      onClick={() => setPhase('leaving')}
+      className={`fixed inset-0 z-[60] overflow-hidden bg-[#29212D] text-[#F5F0E9] transition-opacity duration-500 ${
+        phase === 'leaving' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Subtle warm ambient light bloom */}
-      <div className="absolute w-80 h-80 rounded-full bg-[#D8C8B5]/35 blur-3xl animate-intro-bloom" />
+      <div
+        aria-hidden="true"
+        className="absolute -inset-y-1/4 inset-x-0 mx-auto w-[46vw] bg-gradient-to-r from-transparent via-[#C4A77D]/25 to-transparent animate-light-sweep"
+      />
 
-      <div className="relative flex flex-col items-center">
-        <div className="overflow-hidden px-4">
-          <span className="block text-[clamp(1.9rem,5vw,3rem)] font-semibold tracking-[0.28em] text-[#25232A] pl-[0.28em] animate-intro-wordmark">
+      <div aria-hidden="true" className="relative h-full flex flex-col items-center justify-center px-6">
+        <div className="arch relative w-[190px] h-[250px] sm:w-[230px] sm:h-[310px] border border-[#C4A77D]/45 flex items-end justify-center overflow-hidden">
+          <img
+            src={STUDIO_IMAGES.avatarWhiteSuit}
+            alt=""
+            className="h-[94%] w-auto max-w-none animate-intro-figure"
+          />
+        </div>
+
+        <div className="mt-6 overflow-hidden">
+          <span className="block text-3xl sm:text-4xl font-semibold tracking-[0.34em] pl-[0.34em] animate-intro-wordmark">
             {STUDIO_CONFIG.brandName}
           </span>
         </div>
 
-        {/* Hairline expanding rule */}
-        <div className="mt-4 w-32 h-[1px] bg-[#B7AAA0]/35 overflow-hidden">
-          <div className="h-full w-full bg-[#B7A9C5] origin-left animate-intro-rule" />
+        <div className="mt-3 overflow-hidden pb-1 text-center">
+          <span
+            className="animate-line-rise font-editorial italic text-xl sm:text-2xl text-[#C4A77D]"
+            style={{animationDelay: '900ms'}}
+          >
+            {t('Сиздин идеяңыз —')} {t('биздин санариптик чечим')}
+          </span>
         </div>
-
-        <span className="mt-3 text-[11px] tracking-[0.2em] text-[#635B54] pl-[0.2em] animate-intro-sub">
-          AI &amp; Digital Studio
-        </span>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setPhase('leaving')}
+        className="absolute bottom-6 right-6 min-h-[44px] px-5 rounded-full border border-[#F5F0E9]/30 text-sm font-medium hover:bg-[#F5F0E9] hover:text-[#29212D] transition-colors cursor-pointer"
+      >
+        {t('Өткөрүп жиберүү')}
+      </button>
     </div>
   );
 }

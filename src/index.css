@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F5F1EB;
-  --color-ivory-soft: #EDE7DD;
-  --color-champagne: #D8C8B5;
-  --color-champagne-soft: #E8DFD3;
-  --color-graphite: #25232A;
+  --color-ivory: #F5F0E9;
+  --color-ivory-soft: #EDE5DA;
+  --color-champagne: #C4A77D;
+  --color-champagne-soft: #EADFD0;
+  --color-graphite: #29212D;
   --color-graphite-soft: #36333D;
-  --color-taupe: #B7AAA0;
-  --color-taupe-ink: #635B54;
-  --color-lavender-muted: #B7A9C5;
+  --color-taupe: #C4A77D;
+  --color-taupe-ink: #655A68;
+  --color-lavender-muted: #80677F;
   --color-pure: #FFFFFF;
 
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 @layer base {
@@ -361,4 +361,64 @@
   .card-sheen:hover::after {
     animation: sheen-sweep 900ms var(--ease-editorial) forwards;
   }
+}
+
+/* ───────── Artistic identity: editorial type, arches, champagne light ───────── */
+.display-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+/* Light sections rise over dark ones with a soft gallery-arch edge */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -40px;
+  border-radius: 40px 40px 0 0;
+}
+
+.timeline-line {
+  transform-origin: top;
+  transition: transform 1100ms var(--ease-editorial) 160ms;
+}
+
+.reveal-hidden-up .timeline-line {
+  transform: scaleY(0);
+}
+
+/* Hero entrance waits until the opening sequence has finished */
+html[data-intro] #top * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes light-sweep {
+    from { transform: translate3d(-70%, 0, 0) rotate(18deg); opacity: 0; }
+    35% { opacity: 1; }
+    to { transform: translate3d(70%, 0, 0) rotate(18deg); opacity: 0; }
+  }
+  @keyframes intro-figure {
+    from { opacity: 0; transform: translate3d(0, 48px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.08); }
+  }
+
+  .animate-light-sweep { animation: light-sweep 2200ms ease-in-out 150ms both; }
+  .animate-intro-figure { animation: intro-figure 900ms var(--ease-editorial) 620ms both; }
+  .animate-orbit { animation: orbit 48s linear infinite; }
+  .animate-glow { animation: glow 9s ease-in-out infinite; }
 }
