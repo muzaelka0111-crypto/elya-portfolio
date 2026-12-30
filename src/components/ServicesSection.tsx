@@ -2,6 +2,7 @@ import {useLang} from '../i18n';
 import {ArrowUpRight, Check} from 'lucide-react';
 import {SERVICES, STUDIO_IMAGES, type ServiceId} from '../data/studio';
 import {Reveal} from './Reveal';
+import {ServiceVideo} from './ServiceVideo';
 import {SafeImage} from './SafeImage';
 
 interface ServicesSectionProps {
@@ -25,12 +26,13 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
             const dark = service.id === 'websites';
             const wide = service.id === 'ai_automation';
             const span = dark ? 'lg:col-span-7 lg:row-span-2' : wide ? 'lg:col-span-12' : 'lg:col-span-5';
+            const video = dark ? 'laptop' : wide ? 'tablet' : null;
             return (
               <Reveal key={service.id} delayMs={idx * 80} className={`${span} flex`}>
                 <article
                   className={`w-full rounded-[28px] p-6 sm:p-9 flex flex-col justify-between gap-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#292438]/15 ${
                     dark ? 'bg-[#292438] text-[#F3F1F5]' : 'bg-white text-[#171720] border border-[#BFC4D2]/60'
-                  } ${wide ? 'lg:flex-row lg:items-end' : ''}`}
+                  } ${wide ? 'lg:flex-row lg:items-center' : ''}`}
                 >
                   <div className={wide ? 'lg:max-w-[46%]' : ''}>
                     <p className={`text-sm ${dark ? 'text-[#B8A8FF]' : 'text-[#5A4FA8]'}`}>{t(service.shortTag)}</p>
@@ -45,25 +47,29 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
                       {t(service.description)}
                     </p>
                   </div>
-                  <div className="flex flex-col items-start gap-6">
-                    <ul className="space-y-2 text-sm">
-                      {service.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Check className={`w-4 h-4 shrink-0 mt-0.5 ${dark ? 'text-[#B8A8FF]' : 'text-[#5A4FA8]'}`} strokeWidth={2.2} />
-                          <span>{t(item)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(service.id)}
-                      className={`inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${
-                        dark ? 'bg-[#B8A8FF] text-[#171720] hover:bg-[#F3F1F5]' : 'bg-[#292438] text-[#F3F1F5] hover:bg-[#3B3552]'
-                      }`}
-                    >
-                      <span>{t('Буйрутма берүү')}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                  {/* 'contents' lets the wide card lay these out directly in its own row */}
+                  <div className={dark ? 'flex flex-col sm:flex-row sm:items-end sm:justify-between gap-7' : 'contents'}>
+                    <div className="flex flex-col items-start gap-6">
+                      <ul className="space-y-2 text-sm">
+                        {service.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <Check className={`w-4 h-4 shrink-0 mt-0.5 ${dark ? 'text-[#B8A8FF]' : 'text-[#5A4FA8]'}`} strokeWidth={2.2} />
+                            <span>{t(item)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service.id)}
+                        className={`inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${
+                          dark ? 'bg-[#B8A8FF] text-[#171720] hover:bg-[#F3F1F5]' : 'bg-[#292438] text-[#F3F1F5] hover:bg-[#3B3552]'
+                        }`}
+                      >
+                        <span>{t('Буйрутма берүү')}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                    {video && <ServiceVideo name={video} className="w-[200px] sm:w-[220px] lg:w-[230px] self-center sm:self-auto" />}
                   </div>
                 </article>
               </Reveal>
