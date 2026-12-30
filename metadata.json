@@ -1,0 +1,6 @@
+{
+  "name": "ELGIZA — AI & DIGITAL STUDIO",
+  "description": "Бизнес үчүн заманбап сайттарды, веб-тиркемелерди жана автоматташтыруу системаларын иштеп чыгабыз.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
