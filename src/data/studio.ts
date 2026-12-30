@@ -3,11 +3,11 @@ export const STUDIO_CONFIG = {
   brandFull: 'ELGIZA — AI & Digital Studio',
   // Replace with your real WhatsApp number in international digits-only format (e.g. "996700123456").
   // When empty, WhatsApp opens directly with the pre-filled message so you can choose the chat.
-  whatsappNumber: '',
+  whatsappNumber: '996705113114',
   email: 'hello@elgiza.studio',
   location: 'Бишкек · Онлайн бүткүл Кыргызстан боюнча',
-  instagramLabel: '@elgiza.studio',
-  instagramUrl: 'https://instagram.com/',
+  instagramLabel: '@elgiza.digital',
+  instagramUrl: 'https://www.instagram.com/elgiza.digital/',
 };
 
 export const STUDIO_IMAGES = {
