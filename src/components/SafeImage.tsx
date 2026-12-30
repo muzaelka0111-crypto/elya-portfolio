@@ -12,7 +12,7 @@ interface SafeImageProps {
 const TONE_CLASSES: Record<NonNullable<SafeImageProps['fallbackTone']>, string> = {
   lavender: 'bg-[#ECE8EF]',
   blush: 'bg-[#E9E0D5]',
-  cream: 'bg-[#EDE5DA]',
+  cream: 'bg-[#E6E4EC]',
 };
 
 export function SafeImage({
@@ -29,10 +29,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center ${TONE_CLASSES[fallbackTone]} text-[#655A68] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center ${TONE_CLASSES[fallbackTone]} text-[#55536A] p-6 text-center ${className}`}
       >
         <LayoutTemplate className="w-8 h-8 mb-3 opacity-60" strokeWidth={1.5} />
-        <span className="text-sm font-medium tracking-tight text-[#29212D]">
+        <span className="text-sm font-medium tracking-tight text-[#292438]">
           {fallbackTitle || alt}
         </span>
       </div>

@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F5F0E9;
-  --color-ivory-soft: #EDE5DA;
-  --color-champagne: #C4A77D;
-  --color-champagne-soft: #EADFD0;
-  --color-graphite: #29212D;
+  --color-ivory: #F3F1F5;
+  --color-ivory-soft: #E6E4EC;
+  --color-champagne: #B8A8FF;
+  --color-champagne-soft: #E6E4EC;
+  --color-graphite: #292438;
   --color-graphite-soft: #36333D;
-  --color-taupe: #C4A77D;
-  --color-taupe-ink: #655A68;
-  --color-lavender-muted: #80677F;
+  --color-taupe: #B8A8FF;
+  --color-taupe-ink: #55536A;
+  --color-lavender-muted: #5A4FA8;
   --color-pure: #FFFFFF;
 
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Space Grotesk", "Onest", system-ui, sans-serif;
 }
 
 @layer base {
@@ -367,9 +367,9 @@
 .display-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.012em;
+  font-size: clamp(2rem, 3.9vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -418,7 +418,23 @@ html[data-intro] #top * {
   }
 
   .animate-light-sweep { animation: light-sweep 2200ms ease-in-out 150ms both; }
-  .animate-intro-figure { animation: intro-figure 900ms var(--ease-editorial) 620ms both; }
+  .animate-intro-figure { animation: intro-figure 800ms var(--ease-editorial) 300ms both; }
   .animate-orbit { animation: orbit 48s linear infinite; }
   .animate-glow { animation: glow 9s ease-in-out infinite; }
+}
+
+/* Chrome orbit: the brand ring */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ring-draw {
+    from { stroke-dasharray: 0 1000; }
+    to { stroke-dasharray: 1000 0; }
+  }
+  .animate-ring-draw { animation: ring-draw 1200ms var(--ease-editorial) both; }
+}
+
+.glass {
+  background: rgba(243, 241, 245, 0.07);
+  border: 1px solid rgba(191, 196, 210, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }

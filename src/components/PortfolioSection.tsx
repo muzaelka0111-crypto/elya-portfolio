@@ -41,12 +41,13 @@ interface PortfolioCardProps {
 function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: PortfolioCardProps) {
   const {t} = useLang();
   const [tilt, setTilt] = useState({rx: 0, ry: 0, mx: 0, my: 0, active: false});
-  const isReversed = index % 2 === 1;
+  const featured = index === 0;
   const tone = index === 0 ? 'cream' : index === 1 ? 'lavender' : 'blush';
-  const stageBg =
-    index % 2 === 0
-      ? 'bg-gradient-to-br from-[#80677F] to-[#29212D]'
-      : 'bg-gradient-to-bl from-[#C4A77D] to-[#43354A]';
+  const stageBg = featured
+    ? 'bg-gradient-to-br from-[#5A4FA8] to-[#171720]'
+    : index === 1
+      ? 'bg-gradient-to-br from-[#BFC4D2] to-[#E6E4EC]'
+      : 'bg-gradient-to-br from-[#3B3552] to-[#171720]';
 
   const handleStageMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -69,20 +70,22 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
     <Reveal delayMs={index * 80} direction="up">
       <article
         style={{animationDelay: `${index * 90}ms`}}
-        className="group/card animate-card-filter-in border-t border-[#C4A77D]/25 pt-10 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+        className={`group/card animate-card-filter-in h-full rounded-[32px] p-4 sm:p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#292438]/20 ${
+          featured
+            ? 'bg-[#292438] text-[#F3F1F5] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center'
+            : 'bg-white text-[#171720] flex flex-col gap-6'
+        }`}
       >
         {/* Interactive 3D-depth Visual Stage */}
         <div
           onMouseMove={handleStageMove}
           onMouseLeave={handleStageLeave}
-          className={`lg:col-span-8 relative rounded-[28px] overflow-hidden ${stageBg} p-4 sm:p-10 pb-12 sm:pb-16 border border-[#C4A77D]/20 ${
-            isReversed ? 'lg:order-2' : 'lg:order-1'
-          }`}
+          className={`${featured ? 'lg:col-span-8' : ''} relative rounded-[28px] overflow-hidden ${stageBg} p-4 sm:p-10 pb-12 sm:pb-16 border border-white/10`}
           style={{perspective: '1200px'}}
         >
           {/* Desktop Mockup Frame with subtle interactive tilt */}
           <div
-            className="w-[92%] sm:w-[90%] rounded-[14px] bg-[#29212D] p-2 sm:p-2.5 shadow-xl shadow-[#29212D]/14 border border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="w-[92%] sm:w-[90%] rounded-[14px] bg-[#292438] p-2 sm:p-2.5 shadow-xl shadow-[#292438]/14 border border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
               transform: tilt.active
                 ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translate3d(${tilt.mx * -0.4}px, ${tilt.my * -0.4}px, 0)`
@@ -92,11 +95,11 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
             {/* Browser bar */}
             <div className="flex items-center justify-between gap-3 px-2 pb-2">
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#C4A77D]/70" />
-                <span className="w-2 h-2 rounded-full bg-[#80677F]/75" />
-                <span className="w-2 h-2 rounded-full bg-[#F5F0E9]/35" />
+                <span className="w-2 h-2 rounded-full bg-[#B8A8FF]/70" />
+                <span className="w-2 h-2 rounded-full bg-[#5A4FA8]/75" />
+                <span className="w-2 h-2 rounded-full bg-[#F3F1F5]/35" />
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#F5F0E9]/75 bg-white/8 rounded-full px-3 py-0.5 truncate max-w-[75%]">
+              <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#F3F1F5]/75 bg-white/8 rounded-full px-3 py-0.5 truncate max-w-[75%]">
                 <Globe className="w-3 h-3 shrink-0 opacity-70" />
                 <span className="truncate">{t(project.domainLabel)}</span>
               </div>
@@ -104,7 +107,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
             </div>
 
             {/* Desktop Screen */}
-            <div className="rounded-[8px] overflow-hidden bg-[#EDE5DA] aspect-[16/10] relative">
+            <div className="rounded-[8px] overflow-hidden bg-[#E6E4EC] aspect-[16/10] relative">
               <SafeImage
                 src={project.desktopImage}
                 alt={`${project.title} — ${t('десктоп көрүнүшү')}`}
@@ -116,9 +119,9 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 type="button"
                 onClick={() => onOpenPreview(project)}
                 aria-label={`${project.title} ${t('долбоорун чоңойтуп көрүү')}`}
-                className="absolute inset-0 bg-[#29212D]/0 hover:bg-[#29212D]/30 transition-colors duration-300 flex items-center justify-center opacity-0 hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                className="absolute inset-0 bg-[#292438]/0 hover:bg-[#292438]/30 transition-colors duration-300 flex items-center justify-center opacity-0 hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
               >
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] text-[#29212D] text-xs font-medium shadow-lg transition-transform duration-300 hover:scale-105">
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFFFF] text-[#292438] text-xs font-medium shadow-lg transition-transform duration-300 hover:scale-105">
                   <Eye className="w-3.5 h-3.5" />
                   <span>{t('Карап чыгуу')}</span>
                 </span>
@@ -129,7 +132,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
           {/* Overlapping Mobile Mockup Frame with opposing parallax depth */}
           <div
             aria-label={`${project.title} — ${t('мобилдик көрүнүшү')}`}
-            className="absolute right-3 sm:right-6 bottom-3 sm:bottom-5 w-[108px] sm:w-[138px] rounded-[20px] bg-[#29212D] p-1.5 shadow-2xl shadow-[#29212D]/24 border border-white/15 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="absolute right-3 sm:right-6 bottom-3 sm:bottom-5 w-[108px] sm:w-[138px] rounded-[20px] bg-[#292438] p-1.5 shadow-2xl shadow-[#292438]/24 border border-white/15 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
               transform: tilt.active
                 ? `translate3d(${tilt.mx * 0.9}px, ${tilt.my * 0.7 - 8}px, 24px) rotateY(${tilt.ry * 1.1}deg)`
@@ -137,7 +140,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
             }}
           >
             <div className="mx-auto w-9 h-1 rounded-full bg-white/20 mb-1.5" />
-            <div className="rounded-[14px] bg-[#F5F0E9] overflow-hidden">
+            <div className="rounded-[14px] bg-[#F3F1F5] overflow-hidden">
               <div
                 className={`${project.mobilePreview.accentBg} ${project.mobilePreview.accentText} p-2.5 sm:p-3`}
               >
@@ -150,15 +153,15 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 <p className="text-[8px] sm:text-[9px] opacity-85 mt-1.5 leading-snug line-clamp-2">
                   {t(project.mobilePreview.heading)}
                 </p>
-                <div className="mt-2 inline-block px-2 py-0.5 rounded-full bg-[#F5F0E9]/20 text-[8px] font-medium">
+                <div className="mt-2 inline-block px-2 py-0.5 rounded-full bg-[#F3F1F5]/20 text-[8px] font-medium">
                   {t(project.mobilePreview.ctaLabel)}
                 </div>
               </div>
-              <div className="p-2 space-y-1 bg-[#F5F0E9]">
+              <div className="p-2 space-y-1 bg-[#F3F1F5]">
                 {project.mobilePreview.cardLines.map((line) => (
                   <div
                     key={line}
-                    className="rounded-[6px] bg-[#FFFFFF] px-2 py-1 text-[8px] sm:text-[9px] text-[#29212D] font-medium truncate border border-[#C4A77D]/20"
+                    className="rounded-[6px] bg-[#FFFFFF] px-2 py-1 text-[8px] sm:text-[9px] text-[#292438] font-medium truncate border border-[#B8A8FF]/20"
                   >
                     {t(line)}
                   </div>
@@ -170,30 +173,28 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
 
         {/* Project Info */}
         <div
-          className={`lg:col-span-4 flex flex-col justify-center ${
-            isReversed ? 'lg:order-1' : 'lg:order-2'
-          }`}
+          className={`flex flex-col justify-center ${featured ? 'lg:col-span-4' : 'px-2 pb-2'}`}
         >
-          <p className="text-xs sm:text-sm text-[#F5F0E9]/68 font-medium">
+          <p className="text-xs sm:text-sm opacity-75 font-medium">
             <span>{t(project.categoryLabel)}</span>
-            <span aria-hidden="true" className="mx-2 text-[#80677F]">
+            <span aria-hidden="true" className="mx-2 text-[#5A4FA8]">
               ·
             </span>
             <span>{t(project.statusNote)}</span>
           </p>
 
-          <h3 className="mt-3 font-editorial font-medium text-5xl md:text-6xl leading-none text-[#F5F0E9]">
+          <h3 className="mt-3 font-editorial font-medium text-4xl md:text-5xl leading-none tracking-tight text-current">
             {project.title}
           </h3>
 
-          <p className="mt-3 text-sm sm:text-base text-[#F5F0E9]/68 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base opacity-75 leading-relaxed">
             {t(project.description)}
           </p>
 
-          <ul className="mt-5 pt-5 border-t border-[#C4A77D]/30 space-y-2 text-sm text-[#F5F0E9]">
+          <ul className="mt-5 pt-5 border-t border-[#B8A8FF]/30 space-y-2 text-sm text-current">
             {project.highlights.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span aria-hidden="true" className="text-[#C4A77D] font-semibold">
+                <span aria-hidden="true" className="text-[#B8A8FF] font-semibold">
                   —
                 </span>
                 <span>{t(item)}</span>
@@ -207,7 +208,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C4A77D] text-[#191719] text-sm font-semibold hover:bg-[#F5F0E9] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap min-h-[44px] card-sheen"
+                className="group/btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#B8A8FF] text-[#171720] ring-1 ring-[#5A4FA8]/30 text-sm font-semibold hover:bg-[#F3F1F5] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap min-h-[44px] card-sheen"
               >
                 <span>{t('Көрүү')}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -216,7 +217,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
               <button
                 type="button"
                 onClick={() => onOpenPreview(project)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C4A77D] text-[#191719] text-sm font-semibold hover:bg-[#F5F0E9] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px] card-sheen"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#B8A8FF] text-[#171720] ring-1 ring-[#5A4FA8]/30 text-sm font-semibold hover:bg-[#F3F1F5] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px] card-sheen"
               >
                 <Eye className="w-4 h-4 shrink-0" />
                 <span>{t('Көрүү')}</span>
@@ -226,7 +227,7 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
             <button
               type="button"
               onClick={() => onOrderSimilar(project.relatedService, project.title)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#C4A77D] text-[#F5F0E9] text-sm font-medium hover:border-[#C4A77D] hover:text-[#C4A77D] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#B8A8FF] text-current text-sm font-medium hover:border-[#5A4FA8] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap cursor-pointer min-h-[44px]"
             >
               <span>{t('Ушундай чечим буйрутма берүү')}</span>
             </button>
@@ -247,11 +248,11 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
       : PORTFOLIO_PROJECTS.filter((project) => project.categoryKey === filter);
 
   return (
-    <section id="portfolio" className="sheet bg-[#191719] text-[#F5F0E9] overflow-x-clip pb-10">
+    <section id="portfolio" className="bg-[#E6E4EC] text-[#171720] overflow-x-clip pb-10">
       {/* Subtle animated editorial marquee ribbon */}
       <div
         aria-hidden="true"
-        className="marquee-track border-b border-[#C4A77D]/25 py-6 overflow-hidden select-none"
+        className="marquee-track bg-[#171720] py-5 overflow-hidden select-none"
       >
         <div className="flex w-max animate-marquee">
           {[0, 1].map((dupIndex) => (
@@ -259,10 +260,10 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
               {MARQUEE_ITEMS.map((item) => (
                 <span
                   key={`${dupIndex}-${item}`}
-                  className="inline-flex items-center font-editorial italic text-3xl md:text-4xl text-[#C4A77D] whitespace-nowrap"
+                  className="inline-flex items-center font-editorial text-2xl md:text-3xl text-[#BFC4D2] whitespace-nowrap"
                 >
                   <span className="px-6">{t(item)}</span>
-                  <span className="text-[#80677F]">·</span>
+                  <span className="text-[#5A4FA8]">·</span>
                 </span>
               ))}
             </div>
@@ -280,7 +281,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
           <div
             role="tablist"
             aria-label={t('Долбоорлорду чыпкалоо')}
-            className="inline-flex items-center gap-1 p-1 rounded-full border border-[#C4A77D]/35 self-start md:self-auto"
+            className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#BFC4D2] self-start md:self-auto"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = filter === tab.key;
@@ -293,8 +294,8 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
                   onClick={() => setFilter(tab.key)}
                   className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
                     isActive
-                      ? 'bg-[#C4A77D] text-[#191719]'
-                      : 'text-[#F5F0E9]/70 hover:text-[#F5F0E9]'
+                      ? 'bg-[#292438] text-[#F3F1F5]'
+                      : 'text-[#55536A] hover:text-[#171720]'
                   }`}
                 >
                   {t(tab.label)}
@@ -305,33 +306,41 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
         </Reveal>
 
         {/* Project showcases */}
-        <div key={filter} className="space-y-12 md:space-y-16">
+        <div key={filter} className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {visibleProjects.map((project, index) => (
-            <PortfolioCard
+            <div
               key={project.id}
-              project={project}
-              index={index}
-              onOpenPreview={onOpenPreview}
-              onOrderSimilar={onOrderSimilar}
-            />
+              className={
+                index === 0 || (index === visibleProjects.length - 1 && visibleProjects.length === 2)
+                  ? 'md:col-span-2'
+                  : ''
+              }
+            >
+              <PortfolioCard
+                project={project}
+                index={index}
+                onOpenPreview={onOpenPreview}
+                onOrderSimilar={onOrderSimilar}
+              />
+            </div>
           ))}
         </div>
 
         {/* Secondary editorial CTA */}
         <Reveal delayMs={100} direction="scale" className="mt-12 md:mt-16">
-          <div className="rounded-[28px] bg-[#29212D] border border-[#C4A77D]/30 text-[#F5F0E9] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-[28px] bg-[#292438] border border-[#B8A8FF]/30 text-[#F3F1F5] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
                 {t('Веб-тиркеме түзүүнү каалайсызбы?')}
               </h3>
-              <p className="mt-1.5 text-sm sm:text-base text-[#F5F0E9]/75">
+              <p className="mt-1.5 text-sm sm:text-base text-[#F3F1F5]/75">
                 {t('Бизнесиңизге ылайыктуу жеке онлайн-система же башкаруу панели тууралуу сүйлөшөлү.')}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onOrderSimilar('webapps', 'Веб-тиркеме')}
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C4A77D] text-[#29212D] text-sm font-semibold hover:bg-[#EADFD0] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer min-h-[48px]"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B8A8FF] text-[#292438] text-sm font-semibold hover:bg-[#E6E4EC] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer min-h-[48px]"
             >
               <span>{t('Долбоорду баштоо')}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

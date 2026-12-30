@@ -40,7 +40,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F0E9] text-[#29212D] flex flex-col">
+    <div className="min-h-screen bg-[#F3F1F5] text-[#292438] flex flex-col">
       <IntroOverlay />
       <Header onDiscussClick={scrollToContact} />
 

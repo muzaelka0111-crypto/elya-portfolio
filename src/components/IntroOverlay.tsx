@@ -1,9 +1,10 @@
 import {useEffect, useState} from 'react';
 import {STUDIO_CONFIG, STUDIO_IMAGES} from '../data/studio';
 import {useLang} from '../i18n';
+import {ChromeRing} from './ChromeRing';
 
-const LEAVE_AT = 2100;
-const DONE_AT = 2700;
+const LEAVE_AT = 1500;
+const DONE_AT = 2000;
 
 export function IntroOverlay() {
   const {t} = useLang();
@@ -49,44 +50,30 @@ export function IntroOverlay() {
   return (
     <div
       onClick={() => setPhase('leaving')}
-      className={`fixed inset-0 z-[60] overflow-hidden bg-[#29212D] text-[#F5F0E9] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[60] overflow-hidden bg-[#171720] text-[#F3F1F5] transition-opacity duration-500 ${
         phase === 'leaving' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div
-        aria-hidden="true"
-        className="absolute -inset-y-1/4 inset-x-0 mx-auto w-[46vw] bg-gradient-to-r from-transparent via-[#C4A77D]/25 to-transparent animate-light-sweep"
-      />
-
       <div aria-hidden="true" className="relative h-full flex flex-col items-center justify-center px-6">
-        <div className="arch relative w-[190px] h-[250px] sm:w-[230px] sm:h-[310px] border border-[#C4A77D]/45 flex items-end justify-center overflow-hidden">
-          <img
-            src={STUDIO_IMAGES.avatarWhiteSuit}
-            alt=""
-            className="h-[94%] w-auto max-w-none animate-intro-figure"
-          />
+        <div className="relative w-[250px] h-[250px] sm:w-[310px] sm:h-[310px]">
+          <ChromeRing draw className="absolute inset-0 w-full h-full" />
+          <div className="absolute inset-[22px] rounded-full overflow-hidden bg-[#292438] flex items-end justify-center">
+            <img src={STUDIO_IMAGES.avatarLavender} alt="" className="h-[94%] w-auto max-w-none animate-intro-figure" />
+          </div>
         </div>
 
-        <div className="mt-6 overflow-hidden">
-          <span className="block text-3xl sm:text-4xl font-semibold tracking-[0.34em] pl-[0.34em] animate-intro-wordmark">
+        <div className="mt-7 overflow-hidden">
+          <span className="block font-editorial text-3xl sm:text-4xl font-medium tracking-[0.34em] pl-[0.34em] animate-intro-wordmark">
             {STUDIO_CONFIG.brandName}
           </span>
         </div>
-
-        <div className="mt-3 overflow-hidden pb-1 text-center">
-          <span
-            className="animate-line-rise font-editorial italic text-xl sm:text-2xl text-[#C4A77D]"
-            style={{animationDelay: '900ms'}}
-          >
-            {t('Сиздин идеяңыз —')} {t('биздин санариптик чечим')}
-          </span>
-        </div>
+        <span className="mt-2 text-sm text-[#BFC4D2] animate-intro-sub">AI &amp; Digital Studio</span>
       </div>
 
       <button
         type="button"
         onClick={() => setPhase('leaving')}
-        className="absolute bottom-6 right-6 min-h-[44px] px-5 rounded-full border border-[#F5F0E9]/30 text-sm font-medium hover:bg-[#F5F0E9] hover:text-[#29212D] transition-colors cursor-pointer"
+        className="absolute bottom-6 right-6 min-h-[44px] px-5 rounded-full border border-[#F3F1F5]/30 text-sm font-medium hover:bg-[#F3F1F5] hover:text-[#292438] transition-colors cursor-pointer"
       >
         {t('Өткөрүп жиберүү')}
       </button>

@@ -40,26 +40,26 @@ export function ProjectPreviewModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="preview-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#29212D]/75 backdrop-blur-sm animate-modal-fade"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#292438]/75 backdrop-blur-sm animate-modal-fade"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[920px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F5F0E9] text-[#29212D] border border-[#C4A77D]/35 shadow-2xl p-5 sm:p-8 animate-modal-pop"
+        className="w-full max-w-[920px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F3F1F5] text-[#292438] border border-[#B8A8FF]/35 shadow-2xl p-5 sm:p-8 animate-modal-pop"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#C4A77D]/30">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#B8A8FF]/30">
           <div>
-            <p className="text-xs sm:text-sm text-[#655A68]">
+            <p className="text-xs sm:text-sm text-[#55536A]">
               <span>{t(project.categoryLabel)}</span>
-              <span aria-hidden="true" className="mx-2 text-[#80677F]">
+              <span aria-hidden="true" className="mx-2 text-[#5A4FA8]">
                 ·
               </span>
               <span>{t(project.statusNote)}</span>
             </p>
             <h3
               id="preview-modal-title"
-              className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#29212D]"
+              className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#292438]"
             >
               {project.title}
             </h3>
@@ -69,7 +69,7 @@ export function ProjectPreviewModal({
             type="button"
             aria-label={t('Терезени жабуу')}
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFFFFF] border border-[#C4A77D]/30 text-[#29212D] hover:bg-[#29212D] hover:text-[#F5F0E9] transition-colors shrink-0 cursor-pointer"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFFFFF] border border-[#B8A8FF]/30 text-[#292438] hover:bg-[#292438] hover:text-[#F3F1F5] transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,14 +77,14 @@ export function ProjectPreviewModal({
 
         {/* Device toggle */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FFFFFF] border border-[#C4A77D]/35">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FFFFFF] border border-[#B8A8FF]/35">
             <button
               type="button"
               onClick={() => setViewMode('desktop')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 viewMode === 'desktop'
-                  ? 'bg-[#29212D] text-[#F5F0E9] shadow-sm'
-                  : 'text-[#655A68] hover:text-[#29212D]'
+                  ? 'bg-[#292438] text-[#F3F1F5] shadow-sm'
+                  : 'text-[#55536A] hover:text-[#292438]'
               }`}
             >
               <Monitor className="w-4 h-4" />
@@ -95,8 +95,8 @@ export function ProjectPreviewModal({
               onClick={() => setViewMode('mobile')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 viewMode === 'mobile'
-                  ? 'bg-[#29212D] text-[#F5F0E9] shadow-sm'
-                  : 'text-[#655A68] hover:text-[#29212D]'
+                  ? 'bg-[#292438] text-[#F3F1F5] shadow-sm'
+                  : 'text-[#55536A] hover:text-[#292438]'
               }`}
             >
               <Smartphone className="w-4 h-4" />
@@ -104,23 +104,23 @@ export function ProjectPreviewModal({
             </button>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs text-[#655A68]">
+          <div className="inline-flex items-center gap-1.5 text-xs text-[#55536A]">
             <Globe className="w-3.5 h-3.5" />
             <span>{t(project.domainLabel)}</span>
           </div>
         </div>
 
         {/* Device preview stage */}
-        <div className="mt-5 rounded-[22px] bg-[#EDE5DA] border border-[#C4A77D]/30 p-4 sm:p-8 flex items-center justify-center min-h-[280px]">
+        <div className="mt-5 rounded-[22px] bg-[#E6E4EC] border border-[#B8A8FF]/30 p-4 sm:p-8 flex items-center justify-center min-h-[280px]">
           {viewMode === 'desktop' ? (
             <div
               key="desktop"
-              className="w-full rounded-[14px] bg-[#29212D] p-2.5 shadow-xl animate-device-swap"
+              className="w-full rounded-[14px] bg-[#292438] p-2.5 shadow-xl animate-device-swap"
             >
               <div className="flex items-center gap-1.5 px-2 pb-2">
-                <span className="w-2 h-2 rounded-full bg-[#C4A77D]/70" />
-                <span className="w-2 h-2 rounded-full bg-[#80677F]/75" />
-                <span className="w-2 h-2 rounded-full bg-[#F5F0E9]/35" />
+                <span className="w-2 h-2 rounded-full bg-[#B8A8FF]/70" />
+                <span className="w-2 h-2 rounded-full bg-[#5A4FA8]/75" />
+                <span className="w-2 h-2 rounded-full bg-[#F3F1F5]/35" />
               </div>
               <div className="rounded-[8px] overflow-hidden aspect-[16/9] bg-[#FFFFFF]">
                 <SafeImage
@@ -134,10 +134,10 @@ export function ProjectPreviewModal({
           ) : (
             <div
               key="mobile"
-              className="w-[240px] sm:w-[260px] rounded-[28px] bg-[#29212D] p-2.5 shadow-2xl border border-white/10 animate-device-swap"
+              className="w-[240px] sm:w-[260px] rounded-[28px] bg-[#292438] p-2.5 shadow-2xl border border-white/10 animate-device-swap"
             >
               <div className="mx-auto w-14 h-1.5 rounded-full bg-white/20 mb-2" />
-              <div className="rounded-[20px] bg-[#F5F0E9] overflow-hidden">
+              <div className="rounded-[20px] bg-[#F3F1F5] overflow-hidden">
                 <div
                   className={`${project.mobilePreview.accentBg} ${project.mobilePreview.accentText} p-5`}
                 >
@@ -146,7 +146,7 @@ export function ProjectPreviewModal({
                   <p className="text-sm opacity-90 mt-3 leading-snug">
                     {t(project.mobilePreview.heading)}
                   </p>
-                  <div className="mt-4 inline-flex px-3.5 py-1.5 rounded-full bg-[#F5F0E9]/20 text-xs font-medium">
+                  <div className="mt-4 inline-flex px-3.5 py-1.5 rounded-full bg-[#F3F1F5]/20 text-xs font-medium">
                     {t(project.mobilePreview.ctaLabel)}
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function ProjectPreviewModal({
                   {project.mobilePreview.cardLines.map((line) => (
                     <div
                       key={line}
-                      className="rounded-[12px] bg-[#FFFFFF] border border-[#C4A77D]/25 px-3.5 py-2.5 text-xs font-medium text-[#29212D]"
+                      className="rounded-[12px] bg-[#FFFFFF] border border-[#B8A8FF]/25 px-3.5 py-2.5 text-xs font-medium text-[#292438]"
                     >
                       {t(line)}
                     </div>
@@ -166,18 +166,18 @@ export function ProjectPreviewModal({
         </div>
 
         {/* Description & actions */}
-        <p className="mt-6 text-sm sm:text-base text-[#655A68] leading-relaxed">
+        <p className="mt-6 text-sm sm:text-base text-[#55536A] leading-relaxed">
           {t(project.description)}
         </p>
 
-        <div className="mt-6 pt-5 border-t border-[#C4A77D]/30 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 pt-5 border-t border-[#B8A8FF]/30 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#29212D] text-[#F5F0E9] text-sm font-medium hover:bg-[#43354A] transition-colors whitespace-nowrap min-h-[44px]"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#292438] text-[#F3F1F5] text-sm font-medium hover:bg-[#3B3552] transition-colors whitespace-nowrap min-h-[44px]"
               >
                 <span>{t('Түз шилтемени ачуу')}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -189,7 +189,7 @@ export function ProjectPreviewModal({
                 onClose();
                 onOrderSimilar(project.relatedService, project.title);
               }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#C4A77D] text-[#29212D] text-sm font-medium hover:border-[#29212D] hover:bg-[#FFFFFF] transition-colors whitespace-nowrap cursor-pointer min-h-[44px]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#B8A8FF] text-[#292438] text-sm font-medium hover:border-[#292438] hover:bg-[#FFFFFF] transition-colors whitespace-nowrap cursor-pointer min-h-[44px]"
             >
               <span>{t('Ушундай чечим буйрутма берүү')}</span>
             </button>
@@ -197,7 +197,7 @@ export function ProjectPreviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-sm font-medium text-[#655A68] hover:text-[#29212D] px-3 py-2 cursor-pointer"
+            className="text-sm font-medium text-[#55536A] hover:text-[#292438] px-3 py-2 cursor-pointer"
           >
             {t('Жабуу')}
           </button>
