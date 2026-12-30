@@ -49,7 +49,7 @@ export function Header({onDiscussClick}: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#171720]/85 backdrop-blur-md border-b border-[#B8A8FF]/20 text-[#F3F1F5]">
+    <header className="sticky top-0 z-40 bg-[#171720]/72 backdrop-blur-xl border-b border-[#B8A8FF]/20 text-[#F3F1F5]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
@@ -80,7 +80,7 @@ export function Header({onDiscussClick}: HeaderProps) {
           <div
             role="group"
             aria-label={t('Тилди тандоо')}
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[#B8A8FF]/45"
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-full glass"
           >
             {(['ky', 'ru'] as const).map((code) => (
               <button

@@ -1,8 +1,11 @@
 import {useEffect, useRef, useState} from 'react';
 
 interface ServiceVideoProps {
-  name: 'laptop' | 'tablet';
+  name: 'laptop' | 'tablet' | 'hero' | 'process' | 'contact';
   className?: string;
+  /** Soften the edges into the card colour. */
+  blend?: boolean;
+  videoClassName?: string;
 }
 
 /**
@@ -10,7 +13,7 @@ interface ServiceVideoProps {
  * is close to the screen, plays only while visible, and stays a still picture
  * when the visitor prefers reduced motion.
  */
-export function ServiceVideo({name, className = ''}: ServiceVideoProps) {
+export function ServiceVideo({name, className = '', blend = true, videoClassName = ''}: ServiceVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
@@ -63,7 +66,7 @@ export function ServiceVideo({name, className = ''}: ServiceVideoProps) {
   }, [near, onScreen, still, base]);
 
   return (
-    <div className={`animate-float-doll shrink-0 ${className}`}>
+    <div className={`${blend ? 'video-blend ' : ''}shrink-0 ${className}`}>
       <video
         ref={ref}
         poster={`${base}.jpg`}
@@ -76,7 +79,7 @@ export function ServiceVideo({name, className = ''}: ServiceVideoProps) {
         tabIndex={-1}
         width={540}
         height={960}
-        className="block w-full aspect-[9/16] object-cover rounded-[22px] border border-[#BFC4D2]/40 shadow-xl shadow-[#171720]/20"
+        className={`block w-full aspect-[9/16] object-cover ${videoClassName}`}
       />
     </div>
   );

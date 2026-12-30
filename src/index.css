@@ -377,6 +377,37 @@
   border-radius: 999px 999px 24px 24px;
 }
 
+/* Character videos melt into the card colour on the edges that meet it.
+   The footage itself is opaque: only the edges are softened. */
+.video-blend {
+  --fade-top: 6%;
+  --fade-left: 11%;
+  --fade-right: 11%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+}
+
+.video-blend > video {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top));
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top));
+}
+
+@media (min-width: 40rem) {
+  .video-blend-corner {
+    --fade-top: 10%;
+    --fade-left: 22%;
+    --fade-right: 0%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .video-blend-side {
+    --fade-top: 0%;
+    --fade-left: 24%;
+    --fade-right: 0%;
+  }
+}
+
 /* Light sections rise over dark ones with a soft gallery-arch edge */
 .sheet {
   position: relative;
@@ -432,9 +463,103 @@ html[data-intro] #top * {
   .animate-ring-draw { animation: ring-draw 1200ms var(--ease-editorial) both; }
 }
 
+/* ───────── Glass: silver edge, soft reflection, lavender depth ───────── */
+
+/* On graphite and aubergine */
 .glass {
-  background: rgba(243, 241, 245, 0.07);
-  border: 1px solid rgba(191, 196, 210, 0.24);
+  background: linear-gradient(140deg, rgba(243, 241, 245, 0.14), rgba(243, 241, 245, 0.04) 55%, rgba(184, 168, 255, 0.1));
+  border: 1px solid rgba(191, 196, 210, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 44px -20px rgba(0, 0, 0, 0.6),
+    0 0 28px -14px rgba(184, 168, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-button:hover {
+  border-color: #B8A8FF;
+}
+
+/* Frosted card on pearl */
+.glass-light {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.5));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(191, 196, 210, 0.45),
+    0 24px 50px -32px rgba(90, 79, 168, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+article.glass-light:hover {
+  box-shadow:
+    0 0 0 1px rgba(184, 168, 255, 0.85),
+    0 28px 60px -28px rgba(90, 79, 168, 0.6);
+}
+
+/* Solid dark card with a lit glass edge */
+.glass-edge {
+  background-image: linear-gradient(140deg, rgba(243, 241, 245, 0.1), rgba(243, 241, 245, 0) 30%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(191, 196, 210, 0.18),
+    0 28px 60px -34px rgba(90, 79, 168, 0.8);
+}
+
+/* Arched glass frame around the first-screen character */
+.glass-arch {
+  padding: 9px;
+  border-radius: 999px 999px 32px 32px;
+  background: linear-gradient(160deg, rgba(243, 241, 245, 0.28), rgba(243, 241, 245, 0.05) 45%, rgba(184, 168, 255, 0.3));
+  border: 1px solid rgba(191, 196, 210, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 70px -12px rgba(184, 168, 255, 0.55),
+    0 34px 60px -28px rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+.arch-media {
+  border-radius: 999px 999px 24px 24px;
+}
+
+/* Empty decorative pane beside a character */
+.glass-pane {
+  pointer-events: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(243, 241, 245, 0.16), rgba(243, 241, 245, 0.02) 50%, rgba(184, 168, 255, 0.14));
+  border: 1px solid rgba(191, 196, 210, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.glow-orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(184, 168, 255, 0.45), rgba(184, 168, 255, 0));
+}
+
+.glow-orb-gold {
+  background: radial-gradient(closest-side, rgba(199, 168, 121, 0.28), rgba(199, 168, 121, 0));
+}
+
+/* Audience points on the targeting scene light up one after another */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes audience-point {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  .audience-point { animation: audience-point 3.3s ease-in-out infinite; }
+}
+
+/* Blur is costly on phones: keep it light there */
+@media (max-width: 40rem) {
+  .glass,
+  .glass-light,
+  .glass-arch {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }

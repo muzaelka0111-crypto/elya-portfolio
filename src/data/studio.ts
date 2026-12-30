@@ -20,7 +20,7 @@ export const STUDIO_IMAGES = {
   depter: new URL('../assets/images/mockup_depter_1798605448297.jpg', import.meta.url).href,
 } as const;
 
-export type ServiceId = 'websites' | 'ecommerce' | 'webapps' | 'ai_automation';
+export type ServiceId = 'websites' | 'ecommerce' | 'webapps' | 'ai_automation' | 'target_ads';
 
 export interface ServiceItem {
   id: ServiceId;
@@ -90,6 +90,23 @@ export const SERVICES: ServiceItem[] = [
       'Бренд үчүн өзгөчө визуалдык акцентер',
     ],
     accentSurface: 'cream',
+  },
+  {
+    id: 'target_ads',
+    number: '05',
+    title: 'Максаттуу жарнама жана илгерилетүү',
+    shortTag: 'Target Advertising · Meta Ads',
+    description:
+      'Бизнесиңизге керектүү кардарларды тартуу үчүн Instagram жана Facebook платформаларында максаттуу жарнаманы даярдайбыз, жөндөйбүз жана жүргүзөбүз.',
+    deliverables: [
+      'Максаттуу аудиторияны талдоо',
+      'Жарнама стратегиясын иштеп чыгуу',
+      'Meta Ads жөндөө',
+      'AI колдонуп жарнама креативдерин жасоо',
+      'Жарнама кампанияларын ишке киргизүү жана оптималдаштыруу',
+      'Жарнаманын натыйжалуулугун талдоо',
+    ],
+    accentSurface: 'graphite',
   },
 ];
 

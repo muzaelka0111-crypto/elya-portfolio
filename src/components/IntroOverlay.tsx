@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {STUDIO_CONFIG, STUDIO_IMAGES} from '../data/studio';
+import {STUDIO_CONFIG} from '../data/studio';
 import {useLang} from '../i18n';
 import {ChromeRing} from './ChromeRing';
 
@@ -57,8 +57,8 @@ export function IntroOverlay() {
       <div aria-hidden="true" className="relative h-full flex flex-col items-center justify-center px-6">
         <div className="relative w-[250px] h-[250px] sm:w-[310px] sm:h-[310px]">
           <ChromeRing draw className="absolute inset-0 w-full h-full" />
-          <div className="absolute inset-[22px] rounded-full overflow-hidden bg-[#292438] flex items-end justify-center">
-            <img src={STUDIO_IMAGES.avatarLavender} alt="" className="h-[94%] w-auto max-w-none animate-intro-figure" />
+          <div className="absolute inset-[22px] rounded-full overflow-hidden bg-[#292438]">
+            <img src={`${import.meta.env.BASE_URL}assets/video/hero.jpg`} alt="" className="w-full h-full object-cover object-top animate-intro-figure" />
           </div>
         </div>
 

@@ -1,12 +1,11 @@
+import {Sparkles} from 'lucide-react';
 import {useLang} from '../i18n';
-import {PROCESS_STEPS, STUDIO_IMAGES} from '../data/studio';
-import {useScrollOffset} from '../hooks/useScrollParallax';
+import {PROCESS_STEPS} from '../data/studio';
 import {Reveal} from './Reveal';
-import {SafeImage} from './SafeImage';
+import {ServiceVideo} from './ServiceVideo';
 
 export function ProcessSection() {
   const {t} = useLang();
-  const archDrift = useScrollOffset(0.025, 22);
 
   return (
     <section id="process" className="bg-[#292438] text-[#F3F1F5] py-20 md:py-28">
@@ -46,27 +45,22 @@ export function ProcessSection() {
             </ol>
           </div>
 
-          {/* Right: Warm champagne & ivory editorial arch integrating the cream-coat 3D avatar */}
+          {/* Right: compact glass card with the hologram character */}
           <Reveal direction="scale" delayMs={160} className="lg:col-span-5 flex flex-col lg:sticky lg:top-24 lg:self-start">
-            <div className="group relative h-[520px] sm:h-[620px] rounded-[32px] overflow-hidden border border-[#B8A8FF]/35 bg-[#F3F1F5] text-[#171720] flex flex-col justify-end">
-              <div
-                aria-hidden="true"
-                className="absolute top-10 left-[12%] w-[76%] aspect-square rounded-full border-[10px] border-[#BFC4D2]/70 pointer-events-none transition-transform duration-200 ease-out"
-                style={{transform: `translate3d(0, ${archDrift - 10}px, 0)`}}
-              />
-              <div className="relative z-10 flex-1 flex items-end justify-center pt-6 px-4 animate-float-doll">
-                <SafeImage
-                  src={STUDIO_IMAGES.avatarCreamCoat}
-                  alt={t('ELGIZA студиясынын крем пальтолуу 3D каарманы')}
-                  fallbackTitle={t('ELGIZA визуалдык стили')}
-                  fallbackTone="cream"
-                  className="max-h-[360px] sm:max-h-[470px] w-auto object-contain object-bottom drop-shadow-[0_22px_30px_rgba(37,35,42,0.18)] transition-transform duration-700 ease-out group-hover:scale-[1.03] select-none"
-                />
+            <div className="glass w-full max-w-[310px] mx-auto rounded-[28px] p-2.5 transition-transform duration-500 hover:-translate-y-1">
+              {/* The footage has a black backdrop: "lighten" lifts it to the card's graphite */}
+              <div className="rounded-[20px] overflow-hidden bg-[#171720]">
+                <ServiceVideo name="process" blend={false} className="w-[212px] mx-auto" videoClassName="mix-blend-lighten" />
               </div>
-              <div className="relative z-20 bg-[#171720] px-6 py-5 border-t border-white/10">
+              <div className="px-3 pt-4 pb-2">
                 <p className="text-xs text-[#B8A8FF]">{t('Фирмалык визуалдык стиль')}</p>
-                <p className="mt-1 text-sm font-medium text-[#F3F1F5] leading-snug">
-                  {t('3D-каармандар — биздин студиянын таанымал декоративдик белгиси. Негизги продуктубуз — сиздин бизнесиңиз үчүн иштей турган сайттар жана веб-системалар.')}
+                <p className="mt-2 text-sm text-[#F3F1F5] leading-relaxed">
+                  {t('3D-каармандар — биздин студиянын таанымал визуалдык белгиси. Негизги багытыбыз — бизнесиңиз үчүн заманбап сайттарды жана веб-системаларды иштеп чыгуу.')}
+                </p>
+                {/* An optional extra, deliberately quieter than the main offer */}
+                <p className="mt-3 flex gap-2 rounded-2xl border border-[#B8A8FF]/40 px-3 py-2.5 text-xs leading-relaxed text-[#BFC4D2]">
+                  <Sparkles aria-hidden="true" className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#C7A879]" />
+                  <span>{t('Кааласаңыз, сиздин брендиңизге ылайык жеке 3D-аватарды да даярдап бере алабыз.')}</span>
                 </p>
               </div>
             </div>

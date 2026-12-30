@@ -6,6 +6,7 @@ import {useScrollOffset} from '../hooks/useScrollParallax';
 import {CountUp} from './CountUp';
 import {Reveal} from './Reveal';
 import {SafeImage} from './SafeImage';
+import {ServiceVideo} from './ServiceVideo';
 import {ChromeRing} from './ChromeRing';
 
 interface HeroProps {
@@ -94,7 +95,7 @@ export function Hero({onDiscussClick}: HeroProps) {
               </button>
               <a
                 href="#portfolio"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-[#F3F1F5]/30 font-medium transition-all duration-300 hover:border-[#B8A8FF] hover:text-[#B8A8FF] min-h-[52px]"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full glass glass-button font-medium transition-all duration-300 hover:text-[#B8A8FF] min-h-[52px]"
               >
                 <span>{t('Иштерибизди көрүү')}</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -113,7 +114,7 @@ export function Hero({onDiscussClick}: HeroProps) {
           <div
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="lg:col-span-5 relative h-[430px] sm:h-[560px] lg:h-[600px] animate-hero-enter"
+            className="lg:col-span-5 relative h-[610px] sm:h-[610px] lg:h-[600px] animate-hero-enter"
             style={{animationDelay: '220ms'}}
           >
             <div
@@ -126,23 +127,23 @@ export function Hero({onDiscussClick}: HeroProps) {
             </div>
 
             <div
-              className="absolute inset-x-0 bottom-10 h-[82%] z-10 flex items-end justify-center pointer-events-none transition-transform duration-500 ease-out"
+              aria-hidden="true"
+              className="glass-pane absolute right-[4%] top-[16%] w-[34%] h-[46%] rotate-6 animate-float-delayed"
+            />
+
+            <div
+              className="absolute inset-x-0 bottom-[104px] sm:bottom-10 z-10 flex justify-center pointer-events-none transition-transform duration-500 ease-out"
               style={{
                 transform: `translate3d(${parallax.x * -8}px, ${parallax.y * -5 - scrollDrift * 0.25}px, 0)`,
               }}
             >
-              <div className="h-full flex items-end justify-center animate-float-doll">
-                <SafeImage
-                  src={STUDIO_IMAGES.avatarLavender}
-                  alt={t('ELGIZA студиясынын фирмалык 3D каарманы')}
-                  fallbackTitle="ELGIZA"
-                  className="max-h-full max-w-[88%] w-auto object-contain object-bottom drop-shadow-[0_30px_30px_rgba(0,0,0,0.55)] select-none"
-                />
+              <div className="glass-arch w-[270px] sm:w-[300px] lg:w-[312px]">
+                <ServiceVideo name="hero" blend={false} videoClassName="arch-media" />
               </div>
             </div>
 
             <div
-              className="absolute right-0 bottom-0 z-20 w-[52%] transition-transform duration-500 ease-out"
+              className="absolute right-0 bottom-0 z-20 w-[40%] sm:w-[44%] transition-transform duration-500 ease-out"
               style={{
                 transform: `translate3d(${parallax.x * 16}px, ${parallax.y * 9 + scrollDrift * 0.2}px, 0)`,
               }}
@@ -160,7 +161,7 @@ export function Hero({onDiscussClick}: HeroProps) {
             </div>
 
             <div
-              className="absolute top-[10%] left-0 z-30 transition-transform duration-500 ease-out"
+              className="absolute bottom-1 left-0 max-w-[56%] sm:bottom-[22%] sm:max-w-[176px] z-30 transition-transform duration-500 ease-out"
               style={{transform: `translate3d(${parallax.x * 22}px, ${parallax.y * 14}px, 0)`}}
             >
               <div className="animate-float-delayed glass rounded-2xl px-4 py-3 shadow-xl max-w-[190px]">

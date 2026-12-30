@@ -5,11 +5,10 @@ import {
   buildWhatsAppUrl,
   SERVICES,
   STUDIO_CONFIG,
-  STUDIO_IMAGES,
   type ServiceId,
 } from '../data/studio';
 import {Reveal} from './Reveal';
-import {SafeImage} from './SafeImage';
+import {ServiceVideo} from './ServiceVideo';
 
 interface LeadFormSectionProps {
   selectedService: ServiceId;
@@ -153,16 +152,12 @@ export function LeadFormSection({
               </div>
             </div>
 
-            {/* Subtle warm-graphite framed showcase for the lavender 3D avatar */}
             <div className="mt-8 flex justify-center lg:justify-start">
-              <div className="relative w-44 sm:w-52 lg:w-64 rounded-[24px] bg-[#292438] pt-4 px-3 overflow-hidden border border-[#5A4FA8]/20">
-                <SafeImage
-                  src={STUDIO_IMAGES.avatarWhiteSuit}
-                  alt={t('ELGIZA студиясынын 3D каарманы')}
-                  fallbackTitle="ELGIZA"
-                  fallbackTone="lavender"
-                  className="w-full h-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.35)] animate-float-gentle select-none"
-                />
+              <div className="relative">
+                <div aria-hidden="true" className="glass-pane absolute -right-6 top-10 w-24 h-44 rotate-6 animate-float-delayed" />
+                <div className="glass relative w-60 sm:w-64 lg:w-72 rounded-[28px] p-2">
+                  <ServiceVideo name="contact" blend={false} videoClassName="rounded-[22px]" />
+                </div>
               </div>
             </div>
           </Reveal>
@@ -296,7 +291,7 @@ export function LeadFormSection({
                             key={service.id}
                             type="button"
                             onClick={() => onServiceChange(service.id)}
-                            className={`text-left rounded-[14px] px-4 py-3 text-sm font-medium border transition-colors cursor-pointer min-h-[46px] ${
+                            className={`text-left rounded-[14px] px-4 py-3 text-sm font-medium border transition-colors cursor-pointer min-h-[46px] sm:last:odd:col-span-2 ${
                               isSelected
                                 ? 'bg-[#B8A8FF] text-[#171720] border-[#B8A8FF]'
                                 : 'bg-white/[0.05] text-[#F3F1F5] border-[#BFC4D2]/25 hover:border-[#B8A8FF]'

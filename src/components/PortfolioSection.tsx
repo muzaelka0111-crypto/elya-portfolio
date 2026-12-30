@@ -26,6 +26,7 @@ const MARQUEE_ITEMS = [
   'Интернет-дүкөндөр',
   'Веб-тиркемелер',
   'AI & Автоматташтыруу',
+  'Максаттуу жарнама',
   'Aura Dental',
   'Akylman',
   'Depter',
@@ -72,8 +73,8 @@ function PortfolioCard({project, index, onOpenPreview, onOrderSimilar}: Portfoli
         style={{animationDelay: `${index * 90}ms`}}
         className={`group/card animate-card-filter-in h-full rounded-[32px] p-4 sm:p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#292438]/20 ${
           featured
-            ? 'bg-[#292438] text-[#F3F1F5] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center'
-            : 'bg-white text-[#171720] flex flex-col gap-6'
+            ? 'glass-edge bg-[#292438] text-[#F3F1F5] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center'
+            : 'glass-light text-[#171720] flex flex-col gap-6'
         }`}
       >
         {/* Interactive 3D-depth Visual Stage */}
@@ -271,7 +272,9 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8 py-16 md:py-24">
+        <div aria-hidden="true" className="glow-orb -left-48 top-[34%] w-[560px] h-[560px]" />
+        <div aria-hidden="true" className="glow-orb -right-40 top-[64%] w-[520px] h-[520px]" />
         {/* Header + functional filter tabs */}
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
@@ -281,7 +284,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
           <div
             role="tablist"
             aria-label={t('Долбоорлорду чыпкалоо')}
-            className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#BFC4D2] self-start md:self-auto"
+            className="glass-light inline-flex items-center gap-1 p-1 rounded-full self-start md:self-auto"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = filter === tab.key;
@@ -306,7 +309,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
         </Reveal>
 
         {/* Project showcases */}
-        <div key={filter} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div key={filter} className="relative grid grid-cols-1 md:grid-cols-2 gap-5">
           {visibleProjects.map((project, index) => (
             <div
               key={project.id}
@@ -328,7 +331,7 @@ export function PortfolioSection({onOpenPreview, onOrderSimilar}: PortfolioSecti
 
         {/* Secondary editorial CTA */}
         <Reveal delayMs={100} direction="scale" className="mt-12 md:mt-16">
-          <div className="rounded-[28px] bg-[#292438] border border-[#B8A8FF]/30 text-[#F3F1F5] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="glass-edge relative rounded-[28px] bg-[#292438] border border-[#B8A8FF]/30 text-[#F3F1F5] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
                 {t('Веб-тиркеме түзүүнү каалайсызбы?')}
